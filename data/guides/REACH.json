@@ -1,0 +1,90 @@
+{
+  "regulation": "REACH",
+  "short_name": "Reg (EC) 1907/2006",
+  "delegated_acts": [
+    {
+      "name": "Annex XIV amendments",
+      "reference": "Various Commission Regulations",
+      "summary": "Adds substances to the Authorisation List under Article 58 procedure."
+    },
+    {
+      "name": "Annex XVII amendments",
+      "reference": "Various Commission Regulations",
+      "summary": "Adds or modifies restrictions on manufacture, placing on the market and use of substances."
+    },
+    {
+      "name": "Annex XIII criteria",
+      "reference": "Reg 253/2011",
+      "summary": "Criteria for identifying PBT/vPvB substances."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "1 t/year",
+      "threshold": ">= 1 tonne per year per manufacturer/importer",
+      "description": "Basic registration with technical dossier and (where relevant) CSR."
+    },
+    {
+      "tier": "10 t/year",
+      "threshold": ">= 10 tonnes per year",
+      "description": "Chemical Safety Report (CSR) required per Article 14."
+    },
+    {
+      "tier": "100 t/year",
+      "threshold": ">= 100 tonnes per year",
+      "description": "Additional testing requirements per Annex IX."
+    },
+    {
+      "tier": "1000 t/year",
+      "threshold": ">= 1000 tonnes per year",
+      "description": "Full Annex X testing requirements."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Article 33 communication duty often missed",
+      "description": "Suppliers of articles containing SVHCs above 0.1% w/w must inform recipients, including downstream users and consumers on request.",
+      "mitigation": "Run check_substance_status on all substances in the article against the SVHC list and document the result."
+    },
+    {
+      "title": "Importer vs only representative confusion",
+      "description": "Non-EU manufacturers often assume their EU distributor is the registrant. The registrant must be an EU legal entity — either the importer or an appointed only representative under Article 8.",
+      "mitigation": "Confirm who holds the registration number; the Article 8 OR must be established before import."
+    },
+    {
+      "title": "Annex XIV sunset date vs latest application date",
+      "description": "The 'latest application date' for an authorisation is earlier than the 'sunset date' — missing the application window means the sunset date applies automatically.",
+      "mitigation": "Track both dates per substance in Annex XIV; plan applications at least 18 months before the latest application date."
+    },
+    {
+      "title": "SDS Section 15 vs 2 hazard class drift",
+      "description": "CLP hazard classes reported in Section 2 must match Section 15 regulatory information; mismatches indicate out-of-date SDSs.",
+      "mitigation": "Run sds-mcp validate_sds regularly against supplier SDSs."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "CLP",
+      "relationship": "implements_ghs",
+      "description": "CLP classifications feed REACH authorisation and restriction triggers (CMR 1A/1B, PBT, vPvB under Article 57)."
+    },
+    {
+      "regulation": "POPs",
+      "relationship": "supersedes",
+      "description": "Substances listed in the POPs Regulation are out of REACH scope; POPs takes precedence."
+    },
+    {
+      "regulation": "RoHS",
+      "relationship": "cross_restricts",
+      "description": "Some REACH Annex XVII restrictions overlap with RoHS restricted substances (e.g. lead, mercury)."
+    }
+  ],
+  "key_articles": [
+    { "article": "5", "purpose": "No data no market principle" },
+    { "article": "7", "purpose": "Registration obligation for substances in articles" },
+    { "article": "14", "purpose": "Chemical Safety Report" },
+    { "article": "33", "purpose": "Duty to communicate SVHCs in articles" },
+    { "article": "57", "purpose": "SVHC identification criteria" },
+    { "article": "58", "purpose": "Authorisation list (Annex XIV) inclusion procedure" }
+  ]
+}

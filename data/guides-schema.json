@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ansvar.ai/schemas/regulation-guide.json",
+  "title": "Regulation Analysis Guide",
+  "type": "object",
+  "required": ["regulation", "delegated_acts", "proportionality", "pitfalls", "cross_regulation"],
+  "properties": {
+    "regulation": { "type": "string" },
+    "short_name": { "type": "string" },
+    "delegated_acts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "summary"],
+        "properties": {
+          "name": { "type": "string" },
+          "reference": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "proportionality": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tier", "description"],
+        "properties": {
+          "tier": { "type": "string" },
+          "threshold": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["title", "description"],
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "cross_regulation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["regulation", "relationship"],
+        "properties": {
+          "regulation": { "type": "string" },
+          "relationship": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "key_articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["article", "purpose"],
+        "properties": {
+          "article": { "type": "string" },
+          "purpose": { "type": "string" }
+        }
+      }
+    }
+  }
+}
