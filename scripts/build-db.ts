@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import { readFileSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ingestEurLex } from './ingest-eurlex.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -32,6 +33,21 @@ async function buildDatabase(): Promise<void> {
       for (const r of rows) insertJurisdiction.run(r.id, r.name, r.region);
     });
     tx(JURISDICTIONS);
+
+    // Ingest REACH from data/raw/REACH.xml (populated by `npm run ingest:fetch`)
+    const reachXmlPath = join(ROOT, 'data', 'raw', 'REACH.xml');
+    if (existsSync(reachXmlPath)) {
+      const reachXml = readFileSync(reachXmlPath, 'utf-8');
+      ingestEurLex(db, {
+        id: 'REACH',
+        xml: reachXml,
+        source_url: 'https://eur-lex.europa.eu/eli/reg/2006/1907',
+        source_version: new Date().toISOString().slice(0, 10),
+      });
+      console.log('Ingested REACH');
+    } else {
+      console.warn(`Warning: ${reachXmlPath} not found — run 'npm run ingest:fetch' first or 'FETCH_MODE=offline' with a copy of the test fixture`);
+    }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');
