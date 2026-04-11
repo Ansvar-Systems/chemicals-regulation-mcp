@@ -1,0 +1,50 @@
+{
+  "name": "@ansvar/chemicals-regulation-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for REACH, CLP, TSCA, GHS, and pesticide cross-jurisdictional data",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "chemicals-regulation-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint 'src/**/*.ts' 'scripts/**/*.ts' 'tests/**/*.ts'",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests/unit",
+    "test:contract": "vitest run --dir tests/contract",
+    "ingest:fetch": "tsx scripts/ingest-fetch.ts",
+    "ingest:diff": "tsx scripts/ingest-diff.ts",
+    "build:db": "tsx scripts/build-db.ts",
+    "coverage:update": "tsx scripts/update-coverage.ts",
+    "coverage:verify": "tsx scripts/verify-coverage.ts",
+    "freshness:check": "tsx scripts/check-freshness.ts",
+    "ingest:full": "npm run ingest:fetch && npm run build:db && npm run coverage:update",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "^11.3.0",
+    "fast-xml-parser": "^4.5.0",
+    "cheerio": "^1.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^22.7.0",
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "@typescript-eslint/parser": "^8.8.0",
+    "eslint": "^9.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ansvar-Systems/chemicals-regulation-mcp.git"
+  }
+}
