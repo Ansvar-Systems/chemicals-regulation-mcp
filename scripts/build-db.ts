@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import { readFileSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { RegulationId } from '../src/types.js';
 import { ingestEurLex } from './ingest-eurlex.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
@@ -38,7 +39,7 @@ async function buildDatabase(): Promise<void> {
     // Helper: ingest a EUR-Lex regulation if its raw XML file exists.
     // source_version uses the manifest's effective_date (not the build date)
     // so freshness scripts in Tasks 62/63 can detect actual source changes.
-    const ingestEurLexFromRaw = (id: string): void => {
+    const ingestEurLexFromRaw = (id: RegulationId): void => {
       const xmlPath = join(ROOT, 'data', 'raw', `${id}.xml`);
       if (!existsSync(xmlPath)) {
         console.warn(`Warning: ${xmlPath} not found — run 'npm run ingest:fetch' first or 'FETCH_MODE=offline' with a copy of the test fixture`);
