@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+tests
+fixtures
+.git
+.github
+*.log
+data/raw
