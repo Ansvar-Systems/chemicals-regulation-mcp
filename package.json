@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "lint": "eslint 'src/**/*.ts' 'scripts/**/*.ts' 'tests/**/*.ts'",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir tests/unit",
     "test:contract": "vitest run --dir tests/contract",
