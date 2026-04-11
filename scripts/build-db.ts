@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync, existsSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ingestEurLex } from './ingest-eurlex.js';
+import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -34,20 +35,33 @@ async function buildDatabase(): Promise<void> {
     });
     tx(JURISDICTIONS);
 
-    // Ingest REACH from data/raw/REACH.xml (populated by `npm run ingest:fetch`)
-    const reachXmlPath = join(ROOT, 'data', 'raw', 'REACH.xml');
-    if (existsSync(reachXmlPath)) {
-      const reachXml = readFileSync(reachXmlPath, 'utf-8');
+    // Helper: ingest a EUR-Lex regulation if its raw XML file exists.
+    // source_version uses the manifest's effective_date (not the build date)
+    // so freshness scripts in Tasks 62/63 can detect actual source changes.
+    const ingestEurLexFromRaw = (id: string): void => {
+      const xmlPath = join(ROOT, 'data', 'raw', `${id}.xml`);
+      if (!existsSync(xmlPath)) {
+        console.warn(`Warning: ${xmlPath} not found — run 'npm run ingest:fetch' first or 'FETCH_MODE=offline' with a copy of the test fixture`);
+        return;
+      }
+      const manifest = REGULATIONS_MANIFEST.find((m) => m.id === id);
+      if (!manifest) {
+        console.warn(`Warning: no manifest entry for ${id}, skipping ingestion`);
+        return;
+      }
+      const xml = readFileSync(xmlPath, 'utf-8');
       ingestEurLex(db, {
-        id: 'REACH',
-        xml: reachXml,
-        source_url: 'https://eur-lex.europa.eu/eli/reg/2006/1907',
-        source_version: new Date().toISOString().slice(0, 10),
+        // Type assertion: id is constrained by the call site below
+        id: manifest.id,
+        xml,
+        source_url: manifest.source_url,
+        source_version: manifest.effective_date,
       });
-      console.log('Ingested REACH');
-    } else {
-      console.warn(`Warning: ${reachXmlPath} not found — run 'npm run ingest:fetch' first or 'FETCH_MODE=offline' with a copy of the test fixture`);
-    }
+      console.log(`Ingested ${id}`);
+    };
+
+    ingestEurLexFromRaw('REACH');
+    ingestEurLexFromRaw('CLP');
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');

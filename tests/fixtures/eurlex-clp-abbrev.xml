@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+  <act name="regulation">
+    <meta>
+      <identification>
+        <FRBRWork>
+          <FRBRthis value="/akn/eu/act/reg/2008/1272/!main"/>
+          <FRBRalias name="short" value="CLP"/>
+        </FRBRWork>
+      </identification>
+    </meta>
+    <preamble>
+      <recital eId="rec_1">
+        <num>(1)</num>
+        <p>This Regulation aligns the Union's classification, labelling and packaging of substances and mixtures with the Globally Harmonised System.</p>
+      </recital>
+      <recital eId="rec_2">
+        <num>(2)</num>
+        <p>Hazard communication enables informed decisions by users handling chemicals.</p>
+      </recital>
+    </preamble>
+    <body>
+      <chapter eId="chp_1">
+        <num>Title I</num>
+        <heading>General issues</heading>
+        <article eId="art_1">
+          <num>Article 1</num>
+          <heading>Purpose and scope</heading>
+          <paragraph eId="art_1__para_1">
+            <num>1.</num>
+            <content>
+              <p>The purpose of this Regulation is to ensure a high level of protection of human health and the environment through harmonised classification and labelling of chemicals.</p>
+            </content>
+          </paragraph>
+        </article>
+        <article eId="art_2">
+          <num>Article 2</num>
+          <heading>Definitions</heading>
+          <paragraph eId="art_2__para_1">
+            <num>1.</num>
+            <content>
+              <p>"hazard class": the nature of the physical, health or environmental hazard.</p>
+            </content>
+          </paragraph>
+          <paragraph eId="art_2__para_2">
+            <num>2.</num>
+            <content>
+              <p>"hazard category": the division of criteria within each hazard class.</p>
+            </content>
+          </paragraph>
+        </article>
+      </chapter>
+      <chapter eId="chp_2">
+        <num>Title II</num>
+        <heading>Hazard classification</heading>
+        <article eId="art_4">
+          <num>Article 4</num>
+          <heading>General obligation to classify, label and package</heading>
+          <content>
+            <p>Manufacturers, importers and downstream users shall classify substances and mixtures in accordance with Title II.</p>
+          </content>
+        </article>
+      </chapter>
+    </body>
+  </act>
+</akomaNtoso>
