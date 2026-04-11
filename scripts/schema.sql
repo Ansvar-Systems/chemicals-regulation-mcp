@@ -167,3 +167,9 @@ CREATE TRIGGER IF NOT EXISTS mrls_ad AFTER DELETE ON mrls BEGIN
   INSERT INTO mrls_fts(mrls_fts, rowid, substance_name, commodity_name)
   VALUES ('delete', old.id, old.substance_name, old.commodity_name);
 END;
+CREATE TRIGGER IF NOT EXISTS mrls_au AFTER UPDATE ON mrls BEGIN
+  INSERT INTO mrls_fts(mrls_fts, rowid, substance_name, commodity_name)
+  VALUES ('delete', old.id, old.substance_name, old.commodity_name);
+  INSERT INTO mrls_fts(rowid, substance_name, commodity_name)
+  VALUES (new.id, new.substance_name, new.commodity_name);
+END;
