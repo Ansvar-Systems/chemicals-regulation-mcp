@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+  <act name="regulation">
+    <meta>
+      <identification>
+        <FRBRWork>
+          <FRBRthis value="/akn/eu/act/reg/2006/1907/!main"/>
+          <FRBRalias name="short" value="REACH"/>
+        </FRBRWork>
+      </identification>
+    </meta>
+    <preamble>
+      <recital eId="rec_1">
+        <num>(1)</num>
+        <p>This Regulation should ensure a high level of protection of human health and the environment.</p>
+      </recital>
+      <recital eId="rec_2">
+        <num>(2)</num>
+        <p>The efficient functioning of the internal market for substances requires harmonised rules.</p>
+      </recital>
+    </preamble>
+    <body>
+      <chapter eId="chp_1">
+        <num>Chapter 1</num>
+        <heading>General issues</heading>
+        <article eId="art_1">
+          <num>Article 1</num>
+          <heading>Aim and scope</heading>
+          <paragraph eId="art_1__para_1">
+            <num>1.</num>
+            <content>
+              <p>The purpose of this Regulation is to ensure a high level of protection of human health and the environment.</p>
+            </content>
+          </paragraph>
+        </article>
+        <article eId="art_3">
+          <num>Article 3</num>
+          <heading>Definitions</heading>
+          <paragraph eId="art_3__para_1">
+            <num>1.</num>
+            <content>
+              <p>"substance": a chemical element and its compounds in the natural state or obtained by any manufacturing process.</p>
+            </content>
+          </paragraph>
+          <paragraph eId="art_3__para_2">
+            <num>2.</num>
+            <content>
+              <p>"preparation": a mixture or solution composed of two or more substances.</p>
+            </content>
+          </paragraph>
+        </article>
+      </chapter>
+      <chapter eId="chp_7">
+        <num>Title VII</num>
+        <heading>Authorisation</heading>
+        <article eId="art_57">
+          <num>Article 57</num>
+          <heading>Substances to be included in Annex XIV</heading>
+          <content>
+            <p>The following substances may be included in Annex XIV: CMR category 1A or 1B, PBT, vPvB, and equivalent concern.</p>
+          </content>
+        </article>
+      </chapter>
+    </body>
+  </act>
+</akomaNtoso>
