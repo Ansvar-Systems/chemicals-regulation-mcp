@@ -1,0 +1,51 @@
+import { describe, it, expect } from 'vitest';
+import Database from 'better-sqlite3';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { here } from '../helpers/paths.js';
+import { buildServer } from '../../src/server.js';
+import { ingestEurLex } from '../../scripts/ingest-eurlex.js';
+
+const __dirname = here(import.meta.url);
+const SCHEMA = readFileSync(join(__dirname, '../../scripts/schema.sql'), 'utf-8');
+const FIXTURE = readFileSync(
+  join(__dirname, '../fixtures/eurlex-reach-abbrev.xml'),
+  'utf-8',
+);
+
+describe('buildServer', () => {
+  const db = new Database(':memory:');
+  db.exec(SCHEMA);
+  db.prepare(
+    "INSERT INTO jurisdictions (id, name, region) VALUES ('EU','European Union','Europe')",
+  ).run();
+  ingestEurLex(db, {
+    id: 'REACH',
+    xml: FIXTURE,
+    source_url: 'https://eur-lex.europa.eu/eli/reg/2006/1907',
+    source_version: '2026-04-11',
+  });
+
+  it('registers list_regulations and get_article', () => {
+    const server = buildServer({ db });
+    const names = server.listToolNames();
+    expect(names).toContain('list_regulations');
+    expect(names).toContain('get_article');
+  });
+
+  it('dispatches list_regulations', async () => {
+    const server = buildServer({ db });
+    const res = (await server.callTool('list_regulations', {})) as {
+      regulations: unknown[];
+    };
+    expect(res.regulations).toHaveLength(1);
+  });
+
+  it('dispatches get_article', async () => {
+    const server = buildServer({ db });
+    const res = (await server.callTool('get_article', { regulation: 'REACH', article: '57' })) as {
+      article: { article_number: string };
+    };
+    expect(res.article.article_number).toBe('57');
+  });
+});
