@@ -7,9 +7,15 @@ export function citeRegulation(reg: Regulation): Citation {
     display_text: `${reg.title_en} (${reg.official_id})`,
     aliases: [reg.official_id],
     source_url: reg.source_url,
+    // Use list_regulations as the verification handle. Pointing at get_article
+    // with article: '1' breaks for regulations whose articles aren't numbered '1'
+    // (e.g. TSCA uses § 720.1 style, 40 CFR 180 uses § 180.3 style — these get
+    // ingested with their actual section IDs, not 'Article 1'). list_regulations
+    // filtered by the jurisdiction always returns this regulation
+    // as one of its results, regardless of how its articles are numbered.
     lookup: {
-      tool: 'get_article',
-      args: { regulation: reg.id, article: '1' },
+      tool: 'list_regulations',
+      args: { jurisdiction: reg.jurisdiction_id },
     },
   };
 }
