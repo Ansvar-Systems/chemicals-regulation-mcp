@@ -57,4 +57,35 @@ describe('ingestEurLex', () => {
       .all();
     expect(rows.length).toBeGreaterThan(0);
   });
+
+  it('is idempotent on re-ingestion', () => {
+    const before = db
+      .prepare("SELECT COUNT(*) AS n FROM articles WHERE regulation_id='REACH'")
+      .get() as { n: number };
+    ingestEurLex(db, {
+      id: 'REACH',
+      xml: FIXTURE,
+      source_url: 'https://eur-lex.europa.eu/eli/reg/2006/1907',
+      source_version: 'test-2026-04-11-v2',
+    });
+    const after = db
+      .prepare("SELECT COUNT(*) AS n FROM articles WHERE regulation_id='REACH'")
+      .get() as { n: number };
+    expect(after.n).toBe(before.n);
+    const recitalAfter = db
+      .prepare("SELECT COUNT(*) AS n FROM recitals WHERE regulation_id='REACH'")
+      .get() as { n: number };
+    expect(recitalAfter.n).toBe(2);
+  });
+
+  it('throws on non-EUR_LEX regulation', () => {
+    expect(() => {
+      ingestEurLex(db, {
+        id: 'TSCA',
+        xml: FIXTURE,
+        source_url: 'https://www.ecfr.gov/...',
+        source_version: 'test',
+      });
+    }).toThrow(/is not an EUR_LEX regulation/);
+  });
 });
