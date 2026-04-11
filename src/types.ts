@@ -4,6 +4,7 @@ export type JurisdictionId = (typeof JURISDICTIONS)[number];
 export const REGULATIONS = [
   'REACH', 'CLP', 'POPs', 'RoHS', 'ELV',
   'TSCA', 'UK_REACH', 'K_REACH', '40_CFR_180', 'CODEX_MRL',
+  'UNECE_GHS',
 ] as const;
 export type RegulationId = (typeof REGULATIONS)[number];
 

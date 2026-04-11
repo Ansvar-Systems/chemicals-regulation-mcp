@@ -73,6 +73,53 @@ function parseDefinitionsFromArticle(body: string): ParsedDefinition[] {
   return out;
 }
 
+function walkForArticles(
+  node: unknown,
+  parentPath: string[],
+  articles: ParsedArticle[],
+  definitions: ParsedDefinition[],
+): void {
+  if (node == null || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    for (const item of node) walkForArticles(item, parentPath, articles, definitions);
+    return;
+  }
+  const obj = node as Record<string, unknown>;
+
+  // Process direct articles at this level
+  if ('article' in obj) {
+    for (const a of normaliseArray(obj.article as unknown)) {
+      const art = a as Record<string, unknown>;
+      const num = extractArticleNumber(String(art.num ?? ''));
+      const title = art.heading ? String(art.heading) : null;
+      const bodyText = collectText(art);
+      articles.push({
+        article_number: num,
+        title_en: title,
+        body_en: bodyText,
+        parent_path: parentPath.length > 0 ? parentPath.join(' — ') : null,
+      });
+      if (title && /definition/i.test(title)) {
+        definitions.push(...parseDefinitionsFromArticle(bodyText));
+      }
+    }
+  }
+
+  // Descend into structural containers (title, chapter, section, subsection, part)
+  for (const containerKey of ['title', 'chapter', 'section', 'subsection', 'part']) {
+    if (containerKey in obj) {
+      for (const container of normaliseArray(obj[containerKey] as unknown)) {
+        const c = container as Record<string, unknown>;
+        const num = String(c.num ?? '');
+        const heading = String(c.heading ?? '');
+        const label = [num, heading].filter(Boolean).join(' — ');
+        const childPath = label ? [...parentPath, label] : parentPath;
+        walkForArticles(container, childPath, articles, definitions);
+      }
+    }
+  }
+}
+
 export function parseAkomaNtoso(xml: string): ParsedRegulation {
   const doc = xmlParser.parse(xml) as Record<string, unknown>;
   const akn = doc.akomaNtoso as Record<string, unknown>;
@@ -95,28 +142,7 @@ export function parseAkomaNtoso(xml: string): ParsedRegulation {
   const definitions: ParsedDefinition[] = [];
   const body = act.body as Record<string, unknown> | undefined;
   if (body) {
-    const chapters = normaliseArray(body.chapter as unknown);
-    for (const c of chapters) {
-      const chapter = c as Record<string, unknown>;
-      const chapterNum = String(chapter.num ?? '');
-      const chapterHeading = String(chapter.heading ?? '');
-      const parentPath = [chapterNum, chapterHeading].filter(Boolean).join(' — ');
-      for (const a of normaliseArray(chapter.article as unknown)) {
-        const art = a as Record<string, unknown>;
-        const num = extractArticleNumber(String(art.num ?? ''));
-        const title = art.heading ? String(art.heading) : null;
-        const bodyText = collectText(art);
-        articles.push({
-          article_number: num,
-          title_en: title,
-          body_en: bodyText,
-          parent_path: parentPath || null,
-        });
-        if (title && /definition/i.test(title)) {
-          definitions.push(...parseDefinitionsFromArticle(bodyText));
-        }
-      }
-    }
+    walkForArticles(body, [], articles, definitions);
   }
 
   return { articles, recitals, definitions };

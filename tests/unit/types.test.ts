@@ -12,10 +12,11 @@ describe('isJurisdictionId', () => {
 });
 
 describe('isRegulationId', () => {
-  it('accepts the 10 known regulations', () => {
+  it('accepts the 11 known regulations', () => {
     for (const id of [
       'REACH', 'CLP', 'POPs', 'RoHS', 'ELV',
       'TSCA', 'UK_REACH', 'K_REACH', '40_CFR_180', 'CODEX_MRL',
+      'UNECE_GHS',
     ]) {
       expect(isRegulationId(id)).toBe(true);
     }

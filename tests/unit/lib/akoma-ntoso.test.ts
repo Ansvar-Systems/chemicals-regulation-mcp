@@ -41,3 +41,31 @@ describe('parseAkomaNtoso', () => {
     expect(art57.parent_path).toContain('Title VII');
   });
 });
+
+// Directive fixture test — verifies the recursive walker handles structures
+// without chapter wrappers (RoHS Directive 2011/65/EU, ELV Directive 2000/53/EC).
+const DIRECTIVE_FIXTURE = readFileSync(
+  join(__dirname, '../../fixtures/eurlex-directive-shape-abbrev.xml'),
+  'utf-8',
+);
+
+describe('parseAkomaNtoso (directive shape)', () => {
+  const parsed = parseAkomaNtoso(DIRECTIVE_FIXTURE);
+
+  it('parses articles directly under body (no chapter wrapper)', () => {
+    expect(parsed.articles.length).toBeGreaterThan(0);
+    const art1 = parsed.articles.find((a) => a.article_number === '1');
+    expect(art1).toBeDefined();
+    expect(art1!.title_en).toBe('Subject matter');
+  });
+
+  it('parses articles nested under title without chapter', () => {
+    const art3 = parsed.articles.find((a) => a.article_number === '3');
+    expect(art3).toBeDefined();
+    expect(art3!.parent_path).toContain('Title I');
+  });
+
+  it('parses 3 articles total from the directive fixture', () => {
+    expect(parsed.articles).toHaveLength(3);
+  });
+});

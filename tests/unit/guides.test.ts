@@ -1,13 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { here } from '../helpers/paths.js';
-
-const __dirname = here(import.meta.url);
-const GUIDES_DIR = join(__dirname, '../../data/guides');
-const schema = JSON.parse(
-  readFileSync(join(__dirname, '../../data/guides-schema.json'), 'utf-8'),
-);
 
 interface GuideShape {
   regulation?: string;
@@ -16,6 +10,12 @@ interface GuideShape {
   pitfalls?: unknown[];
   cross_regulation?: unknown[];
 }
+
+const __dirname = here(import.meta.url);
+const GUIDES_DIR = join(__dirname, '../../data/guides');
+const schema = JSON.parse(
+  readFileSync(join(__dirname, '../../data/guides-schema.json'), 'utf-8'),
+);
 
 function validate(guide: GuideShape): string[] {
   const errors: string[] = [];
@@ -29,11 +29,23 @@ function validate(guide: GuideShape): string[] {
 }
 
 describe('regulation guides', () => {
-  it('REACH.json exists and is valid', () => {
-    const guide = JSON.parse(
-      readFileSync(join(GUIDES_DIR, 'REACH.json'), 'utf-8'),
-    ) as GuideShape;
-    const errors = validate(guide);
-    expect(errors).toEqual([]);
+  const files = readdirSync(GUIDES_DIR).filter((f) => f.endsWith('.json'));
+
+  it('discovers at least one guide', () => {
+    expect(files.length).toBeGreaterThan(0);
   });
+
+  it('REACH.json is present', () => {
+    expect(files).toContain('REACH.json');
+  });
+
+  for (const file of files) {
+    it(`${file} validates against the schema`, () => {
+      const guide = JSON.parse(
+        readFileSync(join(GUIDES_DIR, file), 'utf-8'),
+      ) as GuideShape;
+      const errors = validate(guide);
+      expect(errors).toEqual([]);
+    });
+  }
 });
