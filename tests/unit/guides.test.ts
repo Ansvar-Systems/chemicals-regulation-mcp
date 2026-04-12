@@ -28,15 +28,18 @@ function validate(guide: GuideShape): string[] {
   return errors;
 }
 
+const REQUIRED_GUIDES = [
+  'REACH.json', 'CLP.json', 'POPs.json', 'RoHS.json', 'ELV.json',
+  'TSCA.json', 'UK_REACH.json', 'K_REACH.json', '40_CFR_180.json', 'CODEX_MRL.json',
+];
+
 describe('regulation guides', () => {
   const files = readdirSync(GUIDES_DIR).filter((f) => f.endsWith('.json'));
 
-  it('discovers at least one guide', () => {
-    expect(files.length).toBeGreaterThan(0);
-  });
-
-  it('REACH.json is present', () => {
-    expect(files).toContain('REACH.json');
+  it('all 10 required guides are present', () => {
+    for (const required of REQUIRED_GUIDES) {
+      expect(files, `missing guide: ${required}`).toContain(required);
+    }
   });
 
   for (const file of files) {
