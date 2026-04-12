@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+  <act name="directive">
+    <meta>
+      <identification>
+        <FRBRWork>
+          <FRBRthis value="/akn/eu/act/dir/2000/53/!main"/>
+          <FRBRalias name="short" value="ELV"/>
+        </FRBRWork>
+      </identification>
+    </meta>
+    <preamble>
+      <recital eId="rec_1">
+        <num>(1)</num>
+        <p>End-of-life vehicles should be managed in a way that reduces waste and promotes the reuse, recycling and recovery of their components.</p>
+      </recital>
+      <recital eId="rec_2">
+        <num>(2)</num>
+        <p>The use of hazardous substances in vehicles should be limited in order to prevent their release into the environment and facilitate recycling.</p>
+      </recital>
+    </preamble>
+    <body>
+      <article eId="art_1">
+        <num>Article 1</num>
+        <heading>Objectives</heading>
+        <content>
+          <p>This Directive establishes measures aimed at the prevention of waste from vehicles and the reuse, recycling and recovery of end-of-life vehicles and their components to reduce the disposal of waste.</p>
+        </content>
+      </article>
+      <article eId="art_2">
+        <num>Article 2</num>
+        <heading>Definitions</heading>
+        <content>
+          <p>"vehicle": any vehicle designated as category M1 or N1 as defined in Annex IIA to Directive 70/156/EEC, and three-wheel motor vehicles as defined in Directive 2002/24/EC, but excluding motor tricycles.</p>
+          <p>"end-of-life vehicle": a vehicle which is waste within the meaning of Directive 2006/12/EC.</p>
+        </content>
+      </article>
+      <title eId="tit_1">
+        <num>Title I</num>
+        <heading>Prevention and treatment</heading>
+        <article eId="art_4">
+          <num>Article 4</num>
+          <heading>Prevention</heading>
+          <content>
+            <p>Member States shall ensure that materials and components of vehicles put on the market after 1 July 2003 do not contain lead, mercury, cadmium or hexavalent chromium, except in the cases listed in Annex II.</p>
+          </content>
+        </article>
+        <article eId="art_6">
+          <num>Article 6</num>
+          <heading>Treatment</heading>
+          <content>
+            <p>Member States shall ensure that all end-of-life vehicles are stored and treated in accordance with the requirements of Annex I.</p>
+          </content>
+        </article>
+      </title>
+    </body>
+  </act>
+</akomaNtoso>
