@@ -1,0 +1,89 @@
+{
+  "regulation": "TSCA",
+  "short_name": "15 USC Chapter 53",
+  "delegated_acts": [
+    {
+      "name": "LCSA 2016 amendments (Lautenberg Act)",
+      "reference": "Public Law 114-182",
+      "summary": "The Frank R. Lautenberg Chemical Safety for the 21st Century Act (2016) overhauled TSCA, mandating EPA risk evaluations of existing chemicals, eliminating the cost-benefit barrier to regulation under Section 6, and establishing a prioritisation process for the TSCA Inventory."
+    },
+    {
+      "name": "SNUR — Significant New Use Rules",
+      "reference": "40 CFR Part 721",
+      "summary": "EPA issues SNURs requiring manufacturers and importers to notify EPA before beginning a significant new use of a chemical substance. SNURs effectively extend Section 5 PMN requirements to existing chemicals for specific uses."
+    },
+    {
+      "name": "Chemical Data Reporting (CDR)",
+      "reference": "40 CFR Part 711",
+      "summary": "Every 4 years, manufacturers (including importers) of chemical substances listed on the TSCA Inventory must report production volumes, use information, and exposure data. The latest CDR cycle collected 2024 data."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "new chemicals (Section 5)",
+      "threshold": "Any new chemical substance not on the TSCA Inventory",
+      "description": "PMN (Premanufacture Notice) required at least 90 days before manufacture or import. EPA reviews and may issue a consent order, SNUR, or Section 5(e) order restricting the substance."
+    },
+    {
+      "tier": "existing chemicals (Section 6)",
+      "threshold": "Chemicals prioritised for risk evaluation",
+      "description": "EPA must conduct risk evaluations for high-priority chemicals on the TSCA Inventory. If unreasonable risk is found, EPA must impose restrictions under Section 6 within a statutory deadline."
+    },
+    {
+      "tier": "de minimis exemptions",
+      "threshold": "Small quantities for R&D or test marketing",
+      "description": "Section 5(h)(4) provides exemptions for R&D quantities, test marketing, and low-volume chemicals (<10,000 kg/year). Each exemption has specific notification and recordkeeping requirements."
+    },
+    {
+      "tier": "polymer exemption",
+      "threshold": "Polymers meeting 40 CFR 723.250 criteria",
+      "description": "Polymers are exempt from PMN if they meet specific criteria (not a cationic polymer at pH < 7, molecular weight distribution, etc.). The exemption is self-determined but requires recordkeeping."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Polymer exemption scope misapplication",
+      "description": "The polymer exemption has numerous exclusions (water-absorbing polymers, degradable polymers, cationic polymers). Companies sometimes apply the exemption without checking all exclusion criteria.",
+      "mitigation": "Walk through each exclusion criterion in 40 CFR 723.250(d) before claiming the exemption. Document the analysis and retain records for 5 years."
+    },
+    {
+      "title": "CDR reporting deadline and data quality",
+      "description": "CDR reports are due every 4 years. Late or inaccurate CDR submissions can trigger EPA enforcement. The data supports EPA prioritisation decisions.",
+      "mitigation": "Track the CDR submission window (typically opens in June of the reporting year). Use the CDR e-reporting tool early and verify volume data against internal production records."
+    },
+    {
+      "title": "Section 5(e) consent order conditions",
+      "description": "When EPA issues a consent order for a PMN substance, the order includes specific conditions (testing, use restrictions, exposure limits). Violations of consent order conditions are TSCA violations.",
+      "mitigation": "Maintain a register of all active consent orders and their conditions. Train downstream users about use restrictions specified in the order."
+    },
+    {
+      "title": "TSCA Inventory confidentiality claims",
+      "description": "CBI (Confidential Business Information) claims on TSCA Inventory submissions expire after 10 years under the 2016 amendments. Expired claims make the substance identity public.",
+      "mitigation": "Review CBI claims before expiry and re-assert if needed. EPA sends expiry notices but companies must act within 60 days."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "analogous",
+      "description": "Both are comprehensive chemicals frameworks. REACH requires pre-registration for existing chemicals; TSCA maintains an inventory. Key difference: REACH places the burden of proof on industry (no data no market), while TSCA places it on EPA (must demonstrate unreasonable risk)."
+    },
+    {
+      "regulation": "40_CFR_180",
+      "relationship": "complementary",
+      "description": "40 CFR 180 covers pesticide tolerances under FIFRA/FFDCA. Pesticides are generally excluded from TSCA Section 5 PMN requirements but may be subject to TSCA reporting (CDR, PAIR) for non-pesticidal uses."
+    },
+    {
+      "regulation": "CLP",
+      "relationship": "parallel_framework",
+      "description": "CLP implements GHS for classification in the EU. The US does not have a direct CLP equivalent; GHS adoption in the US is through OSHA HCS 2012 (29 CFR 1910.1200) which is outside TSCA scope."
+    }
+  ],
+  "key_articles": [
+    { "article": "700.3", "purpose": "Definitions applicable to all TSCA regulations" },
+    { "article": "720.22", "purpose": "PMN — persons who must report" },
+    { "article": "720.40", "purpose": "PMN — general content requirements" },
+    { "article": "751.5", "purpose": "Risk evaluation definitions" },
+    { "article": "751.103", "purpose": "Methylene chloride restrictions (example Section 6 action)" }
+  ]
+}

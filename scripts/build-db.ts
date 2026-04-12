@@ -4,6 +4,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { RegulationId } from '../src/types.js';
 import { ingestEurLex } from './ingest-eurlex.js';
+import { ingestEcfr } from './ingest-ecfr.js';
+import type { EcfrDocument } from './ingest-ecfr.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -66,6 +68,30 @@ async function buildDatabase(): Promise<void> {
     ingestEurLexFromRaw('POPs');
     ingestEurLexFromRaw('RoHS');
     ingestEurLexFromRaw('ELV');
+
+    // Helper: ingest an eCFR regulation if its raw JSON file exists.
+    const ingestEcfrFromRaw = (id: RegulationId): void => {
+      const jsonPath = join(ROOT, 'data', 'raw', `${id}.json`);
+      if (!existsSync(jsonPath)) {
+        console.warn(`Warning: ${jsonPath} not found — run 'npm run ingest:fetch' first`);
+        return;
+      }
+      const manifest = REGULATIONS_MANIFEST.find((m) => m.id === id);
+      if (!manifest) {
+        console.warn(`Warning: no manifest entry for ${id}, skipping ingestion`);
+        return;
+      }
+      const doc: EcfrDocument = JSON.parse(readFileSync(jsonPath, 'utf-8'));
+      ingestEcfr(db, {
+        id: manifest.id,
+        ecfrDocument: doc,
+        source_url: manifest.source_url,
+        source_version: manifest.effective_date,
+      });
+      console.log(`Ingested ${id}`);
+    };
+
+    ingestEcfrFromRaw('TSCA');
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');

@@ -1,5 +1,6 @@
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 import { fetchEurLex } from './fetch-eurlex.js';
+import { fetchEcfr } from './fetch-ecfr.js';
 
 async function main(): Promise<void> {
   const errors: string[] = [];
@@ -7,6 +8,9 @@ async function main(): Promise<void> {
     try {
       if (m.source === 'EUR_LEX') {
         await fetchEurLex(m.id);
+        console.log(`fetched ${m.id}`);
+      } else if (m.source === 'ECFR') {
+        await fetchEcfr(m.id);
         console.log(`fetched ${m.id}`);
       } else {
         console.log(`skipping ${m.id} (source=${m.source}, separate fetcher)`);

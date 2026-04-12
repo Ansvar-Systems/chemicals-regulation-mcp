@@ -1,0 +1,55 @@
+{
+  "title": 40,
+  "chapter": "I",
+  "subchapter": "R",
+  "parts": [
+    {
+      "part": "700",
+      "subpart": "General",
+      "sections": [
+        {
+          "section": "700.3",
+          "heading": "Definitions",
+          "body": "The following definitions apply to this subchapter. \"Chemical substance\" means any organic or inorganic substance of a particular molecular identity, including any combination of such substances occurring in whole or in part as a result of a chemical reaction or occurring in nature, and any element or uncombined radical."
+        }
+      ]
+    },
+    {
+      "part": "720",
+      "subpart": "Premanufacture Notification",
+      "sections": [
+        {
+          "section": "720.3",
+          "heading": "Definitions",
+          "body": "\"New chemical substance\" means any chemical substance which is not included on the TSCA Inventory. \"PMN\" means a premanufacture notice submitted under section 5(a)(1)(A) of the Act."
+        },
+        {
+          "section": "720.22",
+          "heading": "Persons who must report",
+          "body": "Any person who intends to manufacture or import a new chemical substance for a commercial purpose must submit a premanufacture notice (PMN) at least 90 days before manufacture or import begins."
+        },
+        {
+          "section": "720.40",
+          "heading": "General",
+          "body": "Each PMN must contain the information specified in 720.45 to the extent it is known to or reasonably ascertainable by the submitter."
+        }
+      ]
+    },
+    {
+      "part": "751",
+      "subpart": "Risk Evaluation and Risk Management",
+      "sections": [
+        {
+          "section": "751.5",
+          "heading": "Definitions",
+          "body": "\"Risk evaluation\" means the process of evaluating the risks of a chemical substance under the conditions of use, including the combination of hazard and exposure information."
+        },
+        {
+          "section": "751.103",
+          "heading": "Methylene chloride; prohibitions",
+          "body": "After the effective date, no person may process or distribute in commerce methylene chloride for consumer paint and coating removal, except for certain industrial uses subject to workplace controls."
+        }
+      ]
+    }
+  ]
+}
