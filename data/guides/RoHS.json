@@ -1,0 +1,90 @@
+{
+  "regulation": "RoHS",
+  "short_name": "Directive 2011/65/EU",
+  "delegated_acts": [
+    {
+      "name": "Annex III/IV exemption renewals",
+      "reference": "Various Commission Delegated Directives",
+      "summary": "Exemptions from substance restrictions expire after 5-7 years and must be renewed via application. The Commission reviews each exemption and publishes a delegated directive to extend, narrow, or revoke it."
+    },
+    {
+      "name": "Scope amendments (category expansion)",
+      "reference": "Directive 2015/863/EU (RoHS 3)",
+      "summary": "Added four phthalates (DEHP, BBP, DBP, DIBP) to the restricted substances list in Annex II, effective 22 July 2019 for most categories and 22 July 2021 for medical devices and monitoring/control instruments."
+    },
+    {
+      "name": "Open scope (category 11) clarification",
+      "reference": "Commission guidance FAQ updates",
+      "summary": "Category 11 (other EEE not covered by categories 1-10) has no delegated act but is clarified through Commission FAQ documents that define which products fall under the open scope."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "scope categories 1-10",
+      "threshold": "EEE within defined product categories in Annex I",
+      "description": "Each of the 10 original categories (large/small household, IT/telecom, consumer, lighting, tools, toys, medical, M&C, vending) has specific compliance dates and exemption pathways."
+    },
+    {
+      "tier": "category 11 (open scope)",
+      "threshold": "Any other EEE not covered by categories 1-10",
+      "description": "Since 22 July 2019, all EEE not listed in categories 1-10 falls under category 11 unless explicitly excluded (e.g., large-scale stationary industrial tools, large-scale fixed installations)."
+    },
+    {
+      "tier": "spare parts and repairs",
+      "threshold": "Parts for EEE placed on the market before the relevant compliance date",
+      "description": "Spare parts recovered from and used for repair, reuse, updating of functionalities, or upgrading of capacity of EEE placed on the market before the compliance date are exempt from RoHS restrictions."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Category 8/9 historical phase-in ambiguity",
+      "description": "Medical devices (cat 8) and monitoring/control instruments (cat 9) had staggered compliance dates. In-vitro diagnostics and industrial M&C instruments had later deadlines that some manufacturers missed.",
+      "mitigation": "Check the specific sub-category deadline: general medical devices 22 July 2014, IVDs 22 July 2016, industrial M&C 22 July 2017. For phthalates: 22 July 2021 for cat 8/9."
+    },
+    {
+      "title": "Exemption expiry and renewal gap",
+      "description": "Exemptions in Annex III/IV have fixed validity periods. If a renewal application is pending but the exemption has expired, the legal status during the review period is ambiguous and varies by Member State interpretation.",
+      "mitigation": "Apply for renewal at least 18 months before expiry per Article 5(3). Track exemption expiry dates against the Commission's published exemption review schedule."
+    },
+    {
+      "title": "Spare parts vs new components confusion",
+      "description": "The spare parts exemption applies only to parts for EEE placed on the market before the compliance date. New production using non-compliant spare parts for products placed on the market after the date is not exempt.",
+      "mitigation": "Maintain traceability of the original product's market placement date. The spare parts exemption is product-date-specific, not component-date-specific."
+    },
+    {
+      "title": "Homogeneous material testing misapplication",
+      "description": "RoHS concentration limits (0.1% / 0.01%) apply per homogeneous material, not per component or product. A single solder joint or coating must individually meet the threshold.",
+      "mitigation": "Test at the homogeneous material level per EN 62321 series. Whole-product XRF screening is for initial triage only — positive screening results require confirmatory wet-chemistry analysis."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "complementary",
+      "description": "REACH Annex XVII restrictions and RoHS restrictions overlap for lead, mercury, and cadmium. RoHS applies specifically to EEE; REACH applies to broader product categories. Both must be checked."
+    },
+    {
+      "regulation": "CLP",
+      "relationship": "upstream",
+      "description": "CLP classifications for the 10 RoHS-restricted substances inform hazard communication. RoHS adds product-level concentration limits on top of CLP labelling requirements."
+    },
+    {
+      "regulation": "WEEE",
+      "relationship": "paired",
+      "description": "Directive 2012/19/EU (WEEE) is the waste counterpart to RoHS. RoHS restricts input substances; WEEE manages end-of-life collection and recycling. Both share the same product scope categories."
+    },
+    {
+      "regulation": "ELV",
+      "relationship": "analogous",
+      "description": "ELV Annex II restricts the same heavy metals (Pb, Hg, Cd, Cr6+) in vehicles. Products in scope of both RoHS and ELV (e.g., vehicle-mounted electronics) must meet the stricter of the two limits."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Subject matter — restriction of hazardous substances in EEE" },
+    { "article": "2", "purpose": "Scope — product categories and exclusions" },
+    { "article": "3", "purpose": "Definitions" },
+    { "article": "4", "purpose": "Prevention — substance restrictions and concentration limits" },
+    { "article": "5", "purpose": "Exemption applications and renewal procedure" },
+    { "article": "7", "purpose": "Obligations of manufacturers (CE marking, DoC, technical documentation)" }
+  ]
+}

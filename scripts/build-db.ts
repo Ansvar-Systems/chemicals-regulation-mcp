@@ -64,6 +64,7 @@ async function buildDatabase(): Promise<void> {
     ingestEurLexFromRaw('REACH');
     ingestEurLexFromRaw('CLP');
     ingestEurLexFromRaw('POPs');
+    ingestEurLexFromRaw('RoHS');
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');
