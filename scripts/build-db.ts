@@ -14,6 +14,8 @@ import { ingestEchaSvhc } from './ingest-echa-svhc.js';
 import type { SvhcEntry } from './ingest-echa-svhc.js';
 import { ingestEchaAnnexXvii } from './ingest-echa-annex-xvii.js';
 import type { AnnexXviiEntry } from './ingest-echa-annex-xvii.js';
+import { ingestEchaAnnexXiv } from './ingest-echa-annex-xiv.js';
+import type { AnnexXivEntry } from './ingest-echa-annex-xiv.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -184,6 +186,13 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(annexXviiPath, 'utf-8')) as { entries: AnnexXviiEntry[] };
       ingestEchaAnnexXvii(db, { entries, source_url: 'https://echa.europa.eu/substances-restricted-under-reach' });
       console.log('Ingested Annex XVII');
+    }
+
+    const annexXivPath = join(ROOT, 'data', 'raw', 'echa-annex-xiv.json');
+    if (existsSync(annexXivPath)) {
+      const { entries } = JSON.parse(readFileSync(annexXivPath, 'utf-8')) as { entries: AnnexXivEntry[] };
+      ingestEchaAnnexXiv(db, { entries, source_url: 'https://echa.europa.eu/authorisation-list' });
+      console.log('Ingested Annex XIV');
     }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
