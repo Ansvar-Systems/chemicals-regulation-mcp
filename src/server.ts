@@ -1,6 +1,14 @@
 import type Database from 'better-sqlite3';
 import { listRegulations } from './tools/list_regulations.js';
+import { checkApplicability } from './tools/check_applicability.js';
 import { getArticle } from './tools/get_article.js';
+import { getRecital } from './tools/get_recital.js';
+import { getDefinitions } from './tools/get_definitions.js';
+import { searchRegulations } from './tools/search_regulations.js';
+import { checkSubstanceStatus } from './tools/check_substance_status.js';
+import { compareJurisdictions } from './tools/compare_jurisdictions.js';
+import { getEvidenceRequirements } from './tools/get_evidence_requirements.js';
+import { mapControls } from './tools/map_controls.js';
 
 export interface BuildServerOptions {
   db: Database.Database;
@@ -15,7 +23,15 @@ type ToolHandler = (db: Database.Database, input: unknown) => unknown;
 
 const TOOL_REGISTRY: Record<string, ToolHandler> = {
   list_regulations: listRegulations,
+  check_applicability: checkApplicability,
   get_article: getArticle,
+  get_recital: getRecital,
+  get_definitions: getDefinitions,
+  search_regulations: searchRegulations,
+  check_substance_status: checkSubstanceStatus,
+  compare_jurisdictions: compareJurisdictions,
+  get_evidence_requirements: getEvidenceRequirements,
+  map_controls: mapControls,
 };
 
 export function buildServer(opts: BuildServerOptions): ChemicalsRegulationServer {

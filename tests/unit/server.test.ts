@@ -26,11 +26,20 @@ describe('buildServer', () => {
     source_version: '2026-04-11',
   });
 
-  it('registers list_regulations and get_article', () => {
+  it('registers all 10 general regulatory tools', () => {
     const server = buildServer({ db });
     const names = server.listToolNames();
+    expect(names).toHaveLength(10);
     expect(names).toContain('list_regulations');
+    expect(names).toContain('check_applicability');
     expect(names).toContain('get_article');
+    expect(names).toContain('get_recital');
+    expect(names).toContain('get_definitions');
+    expect(names).toContain('search_regulations');
+    expect(names).toContain('check_substance_status');
+    expect(names).toContain('compare_jurisdictions');
+    expect(names).toContain('get_evidence_requirements');
+    expect(names).toContain('map_controls');
   });
 
   it('dispatches list_regulations', async () => {

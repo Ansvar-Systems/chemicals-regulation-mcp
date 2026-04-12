@@ -88,8 +88,8 @@ export function compareJurisdictions(
     canonical_ref: `${r.jurisdiction_id}: ${r.regulation_id ?? 'none'}`,
     display_text: `${r.jurisdiction_id} — ${r.status}`,
     lookup: r.regulation_id
-      ? { tool: 'get_article', args: { regulation: r.regulation_id, article: '1' } }
-      : { tool: 'list_regulations', args: { jurisdiction: r.jurisdiction_id } },
+      ? { tool: 'get_article', args: { regulation: r.regulation_id, article: '1' } as Record<string, string> }
+      : { tool: 'list_regulations', args: { jurisdiction: r.jurisdiction_id } as Record<string, string> },
   }));
 
   return { results, ...responseMeta() };
