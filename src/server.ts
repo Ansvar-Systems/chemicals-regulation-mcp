@@ -119,6 +119,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       // HTTP transport for Docker / remote deployment
       const { StreamableHTTPServerTransport } = await import('@modelcontextprotocol/sdk/server/streamableHttp.js');
       const { createServer } = await import('node:http');
+      const { randomUUID } = await import('node:crypto');
+
+      const transport = new StreamableHTTPServerTransport({
+        sessionIdGenerator: () => randomUUID(),
+      });
+      await server.connect(transport);
 
       const httpServer = createServer(async (req, res) => {
         if (req.url === '/health') {
@@ -126,8 +132,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
           res.end(JSON.stringify({ status: 'ok' }));
           return;
         }
-        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-        await server.connect(transport);
         await transport.handleRequest(req, res);
       });
 
