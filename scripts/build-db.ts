@@ -16,6 +16,8 @@ import { ingestEchaAnnexXvii } from './ingest-echa-annex-xvii.js';
 import type { AnnexXviiEntry } from './ingest-echa-annex-xvii.js';
 import { ingestEchaAnnexXiv } from './ingest-echa-annex-xiv.js';
 import type { AnnexXivEntry } from './ingest-echa-annex-xiv.js';
+import { ingestEpaPpls } from './ingest-epa-ppls.js';
+import type { PplsActive } from './ingest-epa-ppls.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -186,6 +188,14 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(annexXviiPath, 'utf-8')) as { entries: AnnexXviiEntry[] };
       ingestEchaAnnexXvii(db, { entries, source_url: 'https://echa.europa.eu/substances-restricted-under-reach' });
       console.log('Ingested Annex XVII');
+    }
+
+    // EPA PPLS active substance registrations
+    const pplsPath = join(ROOT, 'data', 'raw', 'epa-ppls.json');
+    if (existsSync(pplsPath)) {
+      const { actives } = JSON.parse(readFileSync(pplsPath, 'utf-8')) as { actives: PplsActive[] };
+      ingestEpaPpls(db, { actives, source_url: 'https://ordspub.epa.gov/ords/pesticides/f?p=PPLS:1' });
+      console.log('Ingested EPA PPLS');
     }
 
     const annexXivPath = join(ROOT, 'data', 'raw', 'echa-annex-xiv.json');
