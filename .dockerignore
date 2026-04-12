@@ -2,7 +2,7 @@ node_modules
 dist
 coverage
 tests
-fixtures
+!tests/fixtures
 .git
 .github
 *.log
