@@ -53,7 +53,7 @@ export function ingest40Cfr180(db: Database.Database, opts: Ingest40Cfr180Option
             // Compose a unique commodity_code from section + normalised commodity name
             const commodityCode = `${sec.section}:${commodity.toLowerCase().replace(/[^a-z0-9]/g, '_')}`;
             insertMrl.run(
-              '',                   // substance_cas — not available in CFR text
+              `CFR-${sec.section}`, // substance_cas sentinel — CAS not available in CFR text
               substanceName,
               commodityCode,
               commodity,

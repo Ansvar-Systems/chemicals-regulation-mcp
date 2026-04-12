@@ -65,7 +65,7 @@ export function ingestEcfr(db: Database.Database, opts: IngestEcfrOptions): void
     );
 
     for (const part of opts.ecfrDocument.parts) {
-      const partPath = `40 CFR Part ${part.part}`;
+      const partPath = `${opts.ecfrDocument.title} CFR Part ${part.part}`;
       for (const sec of part.sections) {
         insertArticle.run(opts.id, sec.section, sec.heading, sec.body, partPath);
 

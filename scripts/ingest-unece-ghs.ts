@@ -113,12 +113,31 @@ export function ingestUneceGhs(db: Database.Database, opts: IngestUneceGhsOption
     );
 
     db.prepare("DELETE FROM articles WHERE regulation_id = 'UNECE_GHS'").run();
+    db.prepare("DELETE FROM definitions WHERE regulation_id = 'UNECE_GHS'").run();
 
     const insertArticle = db.prepare(
       `INSERT INTO articles (regulation_id, article_number, title_en, body_en, parent_path) VALUES (?, ?, ?, ?, ?)`,
     );
+    const insertDefinition = db.prepare(
+      `INSERT OR IGNORE INTO definitions (regulation_id, term, definition_en) VALUES (?, ?, ?)`,
+    );
+
     for (const s of sections) {
       insertArticle.run('UNECE_GHS', s.section_number, s.heading, s.body, s.parent_path);
+
+      // Extract definitions from Definition sections
+      // GHS uses plain-text format: "A flammable liquid means ..." or "Skin corrosion is ..."
+      if (/definition/i.test(s.heading)) {
+        const re = /(?:^|(?:An?\s+))([A-Za-z][a-z ]+[a-z])\s+(?:means|refers to|is the production of|is)\s+(.+?)(?:\.|$)/gm;
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(s.body)) !== null) {
+          const term = (m[1] ?? '').trim();
+          const def = (m[2] ?? '').trim();
+          if (term && def && def.length > 10) {
+            insertDefinition.run('UNECE_GHS', term, def);
+          }
+        }
+      }
     }
   });
   tx();
