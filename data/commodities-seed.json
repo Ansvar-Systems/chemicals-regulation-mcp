@@ -1,0 +1,30 @@
+{
+  "US": [
+    { "code": "wheat", "name": "Wheat" },
+    { "code": "corn", "name": "Corn" },
+    { "code": "soybean", "name": "Soybean" },
+    { "code": "apple", "name": "Apple" },
+    { "code": "potato", "name": "Potato" },
+    { "code": "tomato", "name": "Tomato" },
+    { "code": "citrus", "name": "Citrus fruits", "parent_code": null },
+    { "code": "orange", "name": "Orange", "parent_code": "citrus" },
+    { "code": "lemon", "name": "Lemon", "parent_code": "citrus" },
+    { "code": "grape", "name": "Grape" },
+    { "code": "cotton", "name": "Cotton" },
+    { "code": "rice", "name": "Rice" }
+  ],
+  "INTL": [
+    { "code": "GC0654", "name": "Wheat" },
+    { "code": "GC0645", "name": "Maize" },
+    { "code": "VD0541", "name": "Soya bean" },
+    { "code": "FP0226", "name": "Apple" },
+    { "code": "VR0589", "name": "Potato" },
+    { "code": "VO0448", "name": "Tomato" },
+    { "code": "FC0004", "name": "Citrus fruits", "parent_code": null },
+    { "code": "FC0203", "name": "Orange", "parent_code": "FC0004" },
+    { "code": "FC0205", "name": "Lemon", "parent_code": "FC0004" },
+    { "code": "FB0269", "name": "Grape" },
+    { "code": "SO0691", "name": "Cotton seed" },
+    { "code": "GC0649", "name": "Rice" }
+  ]
+}

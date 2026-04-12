@@ -19,6 +19,8 @@ import type { AnnexXivEntry } from './ingest-echa-annex-xiv.js';
 import { ingestEpaPpls } from './ingest-epa-ppls.js';
 import type { PplsActive } from './ingest-epa-ppls.js';
 import { ingestCodexMrls } from './ingest-codex-mrls.js';
+import { seedCommodities } from './seed-commodities.js';
+import type { CommodityEntry } from './seed-commodities.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -215,6 +217,14 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(annexXivPath, 'utf-8')) as { entries: AnnexXivEntry[] };
       ingestEchaAnnexXiv(db, { entries, source_url: 'https://echa.europa.eu/authorisation-list' });
       console.log('Ingested Annex XIV');
+    }
+
+    // Seed commodity codes
+    const commoditySeedPath = join(ROOT, 'data', 'commodities-seed.json');
+    if (existsSync(commoditySeedPath)) {
+      const commodities = JSON.parse(readFileSync(commoditySeedPath, 'utf-8')) as Record<string, CommodityEntry[]>;
+      seedCommodities(db, { commodities });
+      console.log('Seeded commodities');
     }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
