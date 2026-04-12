@@ -83,6 +83,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   (async () => {
     const { Server } = await import('@modelcontextprotocol/sdk/server/index.js');
     const { StdioServerTransport } = await import('@modelcontextprotocol/sdk/server/stdio.js');
+    const { ListToolsRequestSchema, CallToolRequestSchema } = await import('@modelcontextprotocol/sdk/types.js');
     const { openDatabase } = await import('./db.js');
 
     const db = openDatabase();
@@ -93,33 +94,26 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       { capabilities: { tools: {} } },
     );
 
-    server.setRequestHandler(
-      { method: 'tools/list' } as never,
-      async () => ({
-        tools: handlers.listToolNames().map((name) => ({
-          name,
-          description: `chemicals-regulation-mcp tool: ${name}`,
-          inputSchema: { type: 'object' as const },
-        })),
-      }),
-    );
+    server.setRequestHandler(ListToolsRequestSchema, async () => ({
+      tools: handlers.listToolNames().map((name) => ({
+        name,
+        description: `chemicals-regulation-mcp tool: ${name}`,
+        inputSchema: { type: 'object' as const },
+      })),
+    }));
 
-    server.setRequestHandler(
-      { method: 'tools/call' } as never,
-      async (request: { params: { name: string; arguments?: unknown } }) => {
-        const result = await handlers.callTool(
-          request.params.name,
-          request.params.arguments ?? {},
-        );
-        // If the result is already an MCP error response, return as-is
-        if (result && typeof result === 'object' && 'isError' in result) {
-          return result;
-        }
-        return {
-          content: [{ type: 'text', text: JSON.stringify(result) }],
-        };
-      },
-    );
+    server.setRequestHandler(CallToolRequestSchema, async (request) => {
+      const result = await handlers.callTool(
+        request.params.name,
+        request.params.arguments ?? {},
+      );
+      if (result && typeof result === 'object' && 'isError' in result) {
+        return result as { content: Array<{ type: string; text: string }>; isError: boolean };
+      }
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(result) }],
+      };
+    });
 
     const transport = new StdioServerTransport();
     await server.connect(transport);
