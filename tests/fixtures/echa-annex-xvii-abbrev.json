@@ -1,0 +1,27 @@
+{
+  "retrieved_at": "2026-04-11",
+  "source_url": "https://echa.europa.eu/substances-restricted-under-reach",
+  "entries": [
+    {
+      "entry_number": "51",
+      "cas": "84-74-2",
+      "name": "Dibutyl phthalate (DBP)",
+      "restriction": "Shall not be placed on the market or used as substances or in mixtures in concentrations greater than 0.1% by weight of the plasticised material in toys and childcare articles.",
+      "effective_date": "2020-07-07"
+    },
+    {
+      "entry_number": "27",
+      "cas": "7440-02-0",
+      "name": "Nickel and its compounds",
+      "restriction": "Shall not be used in articles intended for direct and prolonged contact with the skin if the rate of nickel release exceeds 0.5 µg/cm²/week.",
+      "effective_date": "2005-07-01"
+    },
+    {
+      "entry_number": "63",
+      "cas": "7439-92-1",
+      "name": "Lead and its compounds",
+      "restriction": "Shall not be placed on the market or used in articles or accessible parts thereof where the lead concentration is equal to or greater than 0.05% by weight and those articles or accessible parts can be placed in the mouth by children.",
+      "effective_date": "2016-06-01"
+    }
+  ]
+}

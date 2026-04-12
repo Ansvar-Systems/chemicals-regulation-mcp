@@ -12,6 +12,8 @@ import { ingestKReach } from './ingest-k-reach.js';
 import { ingestUneceGhs } from './ingest-unece-ghs.js';
 import { ingestEchaSvhc } from './ingest-echa-svhc.js';
 import type { SvhcEntry } from './ingest-echa-svhc.js';
+import { ingestEchaAnnexXvii } from './ingest-echa-annex-xvii.js';
+import type { AnnexXviiEntry } from './ingest-echa-annex-xvii.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -175,6 +177,13 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(svhcPath, 'utf-8')) as { entries: SvhcEntry[] };
       ingestEchaSvhc(db, { entries, source_url: 'https://echa.europa.eu/candidate-list-table' });
       console.log('Ingested SVHC');
+    }
+
+    const annexXviiPath = join(ROOT, 'data', 'raw', 'echa-annex-xvii.json');
+    if (existsSync(annexXviiPath)) {
+      const { entries } = JSON.parse(readFileSync(annexXviiPath, 'utf-8')) as { entries: AnnexXviiEntry[] };
+      ingestEchaAnnexXvii(db, { entries, source_url: 'https://echa.europa.eu/substances-restricted-under-reach' });
+      console.log('Ingested Annex XVII');
     }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
