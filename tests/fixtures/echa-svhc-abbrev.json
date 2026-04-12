@@ -1,0 +1,24 @@
+{
+  "retrieved_at": "2026-04-11",
+  "source_url": "https://echa.europa.eu/candidate-list-table",
+  "entries": [
+    {
+      "cas": "1330-20-7",
+      "name": "Xylene (mixture of isomers)",
+      "entry_date": "2019-07-16",
+      "reason_for_inclusion": "Article 57(c) toxic for reproduction"
+    },
+    {
+      "cas": "80-05-7",
+      "name": "Bisphenol A",
+      "entry_date": "2017-07-07",
+      "reason_for_inclusion": "Article 57(c,f) endocrine disruptor"
+    },
+    {
+      "cas": "117-81-7",
+      "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+      "entry_date": "2008-10-28",
+      "reason_for_inclusion": "Article 57(c) toxic for reproduction"
+    }
+  ]
+}

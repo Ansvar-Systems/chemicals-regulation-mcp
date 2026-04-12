@@ -10,6 +10,8 @@ import { ingest40Cfr180 } from './ingest-40cfr180.js';
 import { ingestUkLegislation } from './ingest-uk-legislation.js';
 import { ingestKReach } from './ingest-k-reach.js';
 import { ingestUneceGhs } from './ingest-unece-ghs.js';
+import { ingestEchaSvhc } from './ingest-echa-svhc.js';
+import type { SvhcEntry } from './ingest-echa-svhc.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -165,6 +167,14 @@ async function buildDatabase(): Promise<void> {
         });
         console.log('Ingested UNECE_GHS');
       }
+    }
+
+    // ECHA substance lists
+    const svhcPath = join(ROOT, 'data', 'raw', 'echa-svhc.json');
+    if (existsSync(svhcPath)) {
+      const { entries } = JSON.parse(readFileSync(svhcPath, 'utf-8')) as { entries: SvhcEntry[] };
+      ingestEchaSvhc(db, { entries, source_url: 'https://echa.europa.eu/candidate-list-table' });
+      console.log('Ingested SVHC');
     }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
