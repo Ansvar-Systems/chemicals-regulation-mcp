@@ -8,6 +8,7 @@ import { ingestEcfr } from './ingest-ecfr.js';
 import type { EcfrDocument } from './ingest-ecfr.js';
 import { ingest40Cfr180 } from './ingest-40cfr180.js';
 import { ingestUkLegislation } from './ingest-uk-legislation.js';
+import { ingestKReach } from './ingest-k-reach.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -133,6 +134,22 @@ async function buildDatabase(): Promise<void> {
     };
 
     ingestUkFromRaw('UK_REACH');
+
+    // Helper: ingest K-REACH from raw HTML
+    const kReachPath = join(ROOT, 'data', 'raw', 'K_REACH.html');
+    if (existsSync(kReachPath)) {
+      const kReachManifest = REGULATIONS_MANIFEST.find((m) => m.id === 'K_REACH');
+      if (kReachManifest) {
+        const html = readFileSync(kReachPath, 'utf-8');
+        ingestKReach(db, {
+          id: 'K_REACH',
+          html,
+          source_url: kReachManifest.source_url,
+          source_version: kReachManifest.effective_date,
+        });
+        console.log('Ingested K_REACH');
+      }
+    }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');

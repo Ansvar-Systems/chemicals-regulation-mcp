@@ -1,0 +1,84 @@
+{
+  "regulation": "K_REACH",
+  "short_name": "Act No. 17326",
+  "delegated_acts": [
+    {
+      "name": "Enforcement Decree revisions",
+      "reference": "Presidential Decree No. 31380",
+      "summary": "The Enforcement Decree specifies registration tonnage bands, data requirements per band, and fee schedules. Revised periodically to adjust transition deadlines and data sharing obligations."
+    },
+    {
+      "name": "National Inventory of Chemical Substances updates",
+      "reference": "MoE public notice",
+      "summary": "The MoE periodically updates the national inventory listing existing chemical substances. Substances not on the inventory are classified as new and require full registration before manufacture or import."
+    },
+    {
+      "name": "Designation of priority existing chemicals",
+      "reference": "MoE public notice under Article 18",
+      "summary": "The MoE designates existing chemicals that require registration based on risk profile, production volume, and hazard concerns. Designated substances face mandatory registration deadlines."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "1 tonne/year",
+      "threshold": ">= 1 tonne per year manufactured or imported",
+      "description": "Basic registration with physicochemical data and available hazard information. Simplified dossier for 1-10 tpa."
+    },
+    {
+      "tier": "10 tonnes/year",
+      "threshold": ">= 10 tonnes per year",
+      "description": "Standard registration with additional toxicological and ecotoxicological data. Chemical Safety Report required."
+    },
+    {
+      "tier": "100 tonnes/year",
+      "threshold": ">= 100 tonnes per year",
+      "description": "Extended data requirements including sub-chronic toxicity studies. Registrants at this band must participate in joint submission."
+    },
+    {
+      "tier": "1000 tonnes/year",
+      "threshold": ">= 1000 tonnes per year",
+      "description": "Full data package equivalent to the highest EU REACH tier. Long-term toxicity and carcinogenicity data required."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Joint registration is mandatory, not optional",
+      "description": "Unlike EU REACH where joint registration has opt-out provisions, K-REACH mandates joint registration for the same substance. Failure to participate in a joint submission is non-compliant.",
+      "mitigation": "Contact the Korea REACH Consortium or the existing lead registrant before beginning registration. The MoE publishes a list of substances with active joint submissions."
+    },
+    {
+      "title": "Existing Chemical Substance list not identical to TSCA or EINECS",
+      "description": "A CAS number listed on TSCA or EINECS may not appear on the Korean National Inventory. The Korean inventory uses its own numbering system alongside CAS. An unlisted CAS means the substance is 'new' under K-REACH.",
+      "mitigation": "Search the Korean National Inventory by CAS number before assuming existing-substance status. The MoE provides an online search tool at the NCIS portal."
+    },
+    {
+      "title": "Only Representative requires Korean entity establishment",
+      "description": "Foreign manufacturers must appoint an Only Representative (OR) that is a legal entity established in Korea. Unlike EU REACH where the OR can be any EU entity, the Korean OR must be registered with the MoE.",
+      "mitigation": "Engage a Korean chemical compliance service provider as OR. Verify the OR's MoE registration number before relying on their representation."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "modelled_on",
+      "description": "K-REACH is modelled on EU REACH but with Korean-specific adaptations (mandatory joint registration, different tonnage band deadlines, Korean national inventory). Data packages are similar but not interchangeable."
+    },
+    {
+      "regulation": "UK_REACH",
+      "relationship": "parallel",
+      "description": "Both K-REACH and UK REACH are post-EU frameworks requiring independent registration. Companies selling into KR, EU, and GB markets need three separate registrations."
+    },
+    {
+      "regulation": "TSCA",
+      "relationship": "different_model",
+      "description": "TSCA uses an inventory-based system where existing chemicals need no pre-market registration. K-REACH requires active registration at tonnage thresholds even for existing chemicals."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Purpose — protect health and environment through registration and evaluation" },
+    { "article": "2", "purpose": "Definitions — chemical substance, existing/new, hazard" },
+    { "article": "10", "purpose": "Registration obligation for 1+ tpa manufacture or import" },
+    { "article": "11", "purpose": "Joint registration requirement" },
+    { "article": "18", "purpose": "Designation of priority existing chemicals for evaluation" }
+  ]
+}
