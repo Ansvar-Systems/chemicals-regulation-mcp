@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<codex-mrls>
+  <mrl>
+    <pesticide cas="1071-83-6" name="Glyphosate"/>
+    <commodity code="GC0654" name="Wheat"/>
+    <value unit="mg/kg">30</value>
+    <effective_date>2013-09-01</effective_date>
+  </mrl>
+  <mrl>
+    <pesticide cas="1071-83-6" name="Glyphosate"/>
+    <commodity code="VO0448" name="Tomato"/>
+    <value unit="mg/kg">0.1</value>
+    <effective_date>2006-07-01</effective_date>
+  </mrl>
+  <mrl>
+    <pesticide cas="2921-88-2" name="Chlorpyrifos"/>
+    <commodity code="VR0589" name="Potato"/>
+    <value unit="mg/kg">2</value>
+    <effective_date>1977-01-01</effective_date>
+  </mrl>
+</codex-mrls>

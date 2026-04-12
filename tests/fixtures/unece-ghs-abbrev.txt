@@ -1,0 +1,35 @@
+Part 2 — Physical Hazards
+
+Chapter 2.6 — Flammable Liquids
+
+2.6.1 Definitions
+A flammable liquid means a liquid having a flash point of not more than 93 °C.
+
+2.6.2 Classification criteria
+Category 1: Flash point < 23 °C and initial boiling point ≤ 35 °C
+Category 2: Flash point < 23 °C and initial boiling point > 35 °C
+Category 3: Flash point ≥ 23 °C and ≤ 60 °C
+Category 4: Flash point > 60 °C and ≤ 93 °C
+
+Part 3 — Health Hazards
+
+Chapter 3.1 — Acute Toxicity
+
+3.1.1 Definitions
+Acute toxicity refers to those adverse effects occurring following oral or dermal administration of a single dose of a substance, or multiple doses given within 24 hours, or an inhalation exposure of 4 hours.
+
+3.1.2 Classification criteria
+Five GHS categories of acute toxicity with LD50/LC50 values that span from Category 1 (most severe) to Category 5 (least severe).
+
+Chapter 3.2 — Skin Corrosion/Irritation
+
+3.2.1 Definitions
+Skin corrosion is the production of irreversible damage to the skin following the application of a test substance for up to 4 hours.
+Skin irritation is the production of reversible damage to the skin following the application of a test substance for up to 4 hours.
+
+3.2.2 Classification criteria
+Category 1: Corrosion — destruction of dermal tissue (visible necrosis through the epidermis and into the dermis)
+Sub-category 1A: ≤ 3 minutes exposure, ≤ 1 hour observation
+Sub-category 1B: ≤ 1 hour exposure, ≤ 14 days observation
+Sub-category 1C: ≤ 4 hours exposure, ≤ 14 days observation
+Category 2: Irritation — reversible adverse effects in dermal tissue

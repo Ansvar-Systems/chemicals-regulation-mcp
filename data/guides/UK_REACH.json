@@ -1,0 +1,83 @@
+{
+  "regulation": "UK_REACH",
+  "short_name": "SI 2019/758",
+  "delegated_acts": [
+    {
+      "name": "DUIN (Downstream User Import Notification) process",
+      "reference": "REACH etc. (Amendment etc.) (EU Exit) Regulations 2019, Reg 127A",
+      "summary": "Downstream users who relied on EU REACH registrations held by non-UK entities could submit a DUIN to HSE by 28 October 2021 to maintain market access until full registration."
+    },
+    {
+      "name": "UK REACH IT system development",
+      "reference": "HSE operational updates",
+      "summary": "HSE's Comply with UK REACH service is being built in phases. Full dossier submission capability is expected before the Article 127 registration deadlines (27 October 2027/2030/2035 depending on tonnage)."
+    },
+    {
+      "name": "Alternative Transitional Registration framework",
+      "reference": "SI 2023/XXX (pending)",
+      "summary": "Defra and HSE proposed a reformed registration model reducing data requirements for transitional registrations where EU REACH data cannot be purchased. Final framework pending."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "1 tonne/year",
+      "threshold": ">= 1 tonne per year manufactured or imported into GB",
+      "description": "Registration required with basic physicochemical and hazard data. Transitional registrations from grandfathered EU REACH registrations must be completed by 27 October 2035."
+    },
+    {
+      "tier": "100 tonnes/year",
+      "threshold": ">= 100 tonnes per year",
+      "description": "Full data package required including sub-chronic toxicity and reproductive toxicity. Deadline: 27 October 2030."
+    },
+    {
+      "tier": "1000 tonnes/year",
+      "threshold": ">= 1000 tonnes per year, or CMR >= 1 tpa, or aquatic toxic >= 100 tpa",
+      "description": "Earliest deadline: 27 October 2027. Full Annex X equivalent data required."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Dual REACH/UK REACH submissions for EU+GB market access",
+      "description": "Companies selling into both the EU and GB market need separate registrations under EU REACH (via EU entity) and UK REACH (via GB entity or Only Representative). The data packages are similar but the submissions are separate.",
+      "mitigation": "Maintain a registration matrix mapping each substance to both EU REACH and UK REACH obligations. Track Article 127 deadlines separately from EU REACH registration updates."
+    },
+    {
+      "title": "Northern Ireland Protocol implications",
+      "description": "Northern Ireland continues to follow EU REACH under the Windsor Framework. Substances placed on the NI market need EU REACH registration, not UK REACH. Goods moving from GB to NI may need additional compliance.",
+      "mitigation": "Identify which products are placed on the GB-only market vs the NI/EU market. Apply the relevant REACH regime accordingly. The UK REACH IT system treats NI separately."
+    },
+    {
+      "title": "Grandfathered registration data access",
+      "description": "Transitional registrations are based on data owned by EU-based lead registrants. When those registrants refuse to share or license data for UK REACH purposes, the GB registrant must generate their own data.",
+      "mitigation": "Contact the EU lead registrant early and negotiate a data access agreement. If data access fails, use the Alternative Transitional Registration pathway or commission new studies."
+    },
+    {
+      "title": "HSE fee structure differences from ECHA",
+      "description": "UK REACH registration fees differ from ECHA fees. HSE charges per-substance registration fees that are generally lower than ECHA's but the fee schedule is published separately and changes independently.",
+      "mitigation": "Check the current HSE fee schedule at gov.uk before budgeting. Fees depend on tonnage band and company size (SME discounts available)."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "derived_from",
+      "description": "UK REACH is retained EU REACH law with GB-specific amendments. The technical requirements are substantially identical but the registration authority is HSE (not ECHA) and the IT systems are separate."
+    },
+    {
+      "regulation": "CLP",
+      "relationship": "complementary",
+      "description": "The UK's GB CLP Regulation (retained EU CLP) applies alongside UK REACH. Classification changes under GB CLP feed into UK REACH SVHC identification, mirroring the EU REACH/CLP relationship."
+    },
+    {
+      "regulation": "RoHS",
+      "relationship": "parallel",
+      "description": "The UK has its own RoHS regulations (SI 2012/3032, as amended). UK REACH substance evaluations may trigger UK RoHS amendments independently of EU RoHS updates."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Citation, commencement and extent" },
+    { "article": "2", "purpose": "Interpretation and key definitions (UK REACH, DUIN)" },
+    { "article": "3", "purpose": "Duty to register substances manufactured or imported into GB" },
+    { "article": "4", "purpose": "Grandfathering of existing EU REACH registrations" }
+  ]
+}

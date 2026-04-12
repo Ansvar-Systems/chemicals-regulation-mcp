@@ -1,0 +1,85 @@
+{
+  "regulation": "POPs",
+  "short_name": "Reg (EU) 2019/1021",
+  "delegated_acts": [
+    {
+      "name": "Annex I/II/III/IV amendments",
+      "reference": "Various Commission Delegated Regulations",
+      "summary": "Periodic updates adding newly listed Stockholm Convention substances to the prohibition (Annex I), restriction (Annex II), release reduction (Annex III), and waste management (Annex IV) lists."
+    },
+    {
+      "name": "Unintentional trace contaminant limit adjustments",
+      "reference": "Delegated acts under Article 15(2)",
+      "summary": "Adjusts concentration limits for unintentional trace contaminants (UTC) in substances, mixtures and articles when technically achievable lower limits are demonstrated."
+    },
+    {
+      "name": "Stockholm Convention COP decisions transposition",
+      "reference": "Commission Delegated Regulations following COP resolutions",
+      "summary": "Transposes new or amended listings from the Stockholm Convention Conference of the Parties into EU law, typically within 12 months of the COP decision."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "prohibited substances (Annex I)",
+      "threshold": "Any production, placing on the market, or use",
+      "description": "Substances in Annex I are fully prohibited. Exemptions exist only for unintentional trace contaminants below the specified concentration limit and for substances used in laboratory-scale research."
+    },
+    {
+      "tier": "restricted substances (Annex II)",
+      "threshold": "Subject to conditions in the annex entry",
+      "description": "Substances in Annex II may still be produced or used under specific conditions (e.g., existing installed equipment, closed-system intermediates) until a phase-out date."
+    },
+    {
+      "tier": "waste containing POPs (Annex IV)",
+      "threshold": "Concentration limits per substance",
+      "description": "Waste containing POPs above Annex IV concentration limits must be destroyed or irreversibly transformed. Below the limit, normal waste management applies."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Historic stocks and existing inventory",
+      "description": "Holders of stocks consisting of or containing Annex I or II substances must manage them as waste in accordance with Article 5. Companies sometimes overlook legacy inventory when a substance is newly listed.",
+      "mitigation": "Run a substance inventory audit against the current Annex I/II list whenever a delegated act adds new substances. Include raw materials, intermediates, and finished goods in the check."
+    },
+    {
+      "title": "Annex I vs Annex II vs Annex IV confusion",
+      "description": "Annex I = prohibited substances, Annex II = restricted substances, Annex IV = waste concentration limits. The annexes serve different purposes and a substance may appear in multiple annexes with different concentration thresholds.",
+      "mitigation": "Always check all four annexes for a given substance. Use check_substance_status to verify the annex listing and applicable concentration limit."
+    },
+    {
+      "title": "Unintentional trace contaminant exemption misapplication",
+      "description": "The UTC exemption only applies when the presence is genuinely unintentional. Deliberately using a POPs substance and claiming the result is a 'trace contaminant' is non-compliant regardless of concentration.",
+      "mitigation": "Document the source of contamination and demonstrate it is an unavoidable byproduct of the manufacturing process, not intentional addition."
+    },
+    {
+      "title": "Waste export and transboundary movement",
+      "description": "Waste containing POPs above Annex IV limits cannot be exported to non-OECD countries under the Basel Convention. Misclassifying POPs waste as recyclable material is a criminal offence in most jurisdictions.",
+      "mitigation": "Classify waste streams against Annex IV limits before arranging disposal. Use authorised destruction facilities listed in the Member State's competent authority register."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "supersedes",
+      "description": "POPs-listed substances are excluded from REACH authorisation/restriction procedures. The POPs Regulation takes precedence for substances listed in its annexes."
+    },
+    {
+      "regulation": "CLP",
+      "relationship": "complementary",
+      "description": "CLP classification applies to POPs substances for labelling and SDS purposes, but the use restriction comes from the POPs Regulation, not from CLP hazard classification."
+    },
+    {
+      "regulation": "Waste Framework Directive",
+      "relationship": "waste_management",
+      "description": "Article 7 of the POPs Regulation interfaces with Directive 2008/98/EC for waste containing POPs. Annex IV concentration limits determine whether POPs waste destruction is mandatory."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Objective — protect human health and environment from POPs" },
+    { "article": "3", "purpose": "Prohibition/restriction of production, placing on the market and use" },
+    { "article": "5", "purpose": "Stockpile management obligations" },
+    { "article": "7", "purpose": "Waste management — destruction and irreversible transformation" },
+    { "article": "8", "purpose": "Release reduction plans for unintentionally produced POPs (Annex III)" },
+    { "article": "15", "purpose": "Amendment procedure for annexes (delegated acts)" }
+  ]
+}

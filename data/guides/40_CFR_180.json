@@ -1,0 +1,78 @@
+{
+  "regulation": "40_CFR_180",
+  "short_name": "40 CFR Part 180",
+  "delegated_acts": [
+    {
+      "name": "Final Rules establishing or revoking tolerances",
+      "reference": "Published in Federal Register",
+      "summary": "EPA issues Final Rules to establish, modify, or revoke pesticide tolerances. Each Final Rule amends specific sections within 40 CFR 180 for individual active ingredients."
+    },
+    {
+      "name": "Crop group revisions",
+      "reference": "40 CFR 180.41(c)",
+      "summary": "EPA periodically updates crop group definitions used for tolerance establishment. A single tolerance for a crop group applies to all commodities in that group."
+    },
+    {
+      "name": "Import tolerance harmonisation",
+      "reference": "FFDCA Section 408",
+      "summary": "Import tolerances may differ from domestic tolerances when residue data supports a different level for imported commodities. Codex MRLs serve as the reference for international harmonisation."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "established tolerance",
+      "threshold": "Specific numeric ppm value per commodity",
+      "description": "The maximum permissible residue level in parts per million. Residues above the tolerance make the food adulterated under FFDCA."
+    },
+    {
+      "tier": "exemption from tolerance",
+      "threshold": "Specific listing in 40 CFR 180.910-1071",
+      "description": "Some pesticide chemicals are exempt from the requirement of a tolerance when used in accordance with good agricultural practice. Exemptions are substance-specific."
+    },
+    {
+      "tier": "action level (non-codified)",
+      "threshold": "FDA enforcement guidance",
+      "description": "For pesticides without established tolerances, FDA may use action levels as enforcement guidance. These are not formal tolerances and are not codified in 40 CFR 180."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Commodity code mismatches between EPA and Codex",
+      "description": "EPA commodity codes (raw agricultural commodities) do not map 1:1 to Codex commodity codes. A tolerance for 'Corn, grain' in the US does not necessarily equal the Codex tolerance for 'Maize'.",
+      "mitigation": "Use the Codex-EPA commodity crosswalk maintained by EPA when comparing US and international MRLs. The compare_mrls tool handles this mapping."
+    },
+    {
+      "title": "Revoked tolerances with pending petitions",
+      "description": "When EPA revokes a tolerance (e.g., chlorpyrifos), the revocation may have a delayed effective date. During the transition, residues on imported goods may still be at the old tolerance level.",
+      "mitigation": "Check both the revocation effective date and any pending tolerance petitions in the Federal Register before concluding a substance has no US tolerance."
+    },
+    {
+      "title": "Processed food vs raw agricultural commodity tolerances",
+      "description": "40 CFR 180 establishes tolerances for RACs. Processed food tolerances may be calculated using concentration/dilution factors. The processed food tolerance is not always separately listed.",
+      "mitigation": "When assessing processed foods, check if a separate processed food tolerance exists. If not, apply the concentration factor methodology from EPA's tolerance assessment guidelines."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "TSCA",
+      "relationship": "complementary",
+      "description": "Pesticides are generally excluded from TSCA regulation. 40 CFR 180 operates under FIFRA/FFDCA authority, not TSCA. However, non-pesticidal uses of the same substance may fall under TSCA."
+    },
+    {
+      "regulation": "CODEX_MRL",
+      "relationship": "international_harmonisation",
+      "description": "Codex Alimentarius MRLs serve as the international reference. WTO SPS Agreement requires countries to base their measures on Codex standards or provide scientific justification for deviations."
+    },
+    {
+      "regulation": "REACH",
+      "relationship": "separate_framework",
+      "description": "EU pesticide tolerances are set under Reg (EC) 396/2005 (MRL Regulation), not REACH. EU MRLs are separate from 40 CFR 180 and must be checked independently for products sold in both markets."
+    }
+  ],
+  "key_articles": [
+    { "article": "180.3", "purpose": "General tolerance rules and related pesticide chemicals" },
+    { "article": "180.41", "purpose": "Crop group definitions for tolerance establishment" },
+    { "article": "180.364", "purpose": "Glyphosate tolerances (example of widely-used herbicide)" },
+    { "article": "180.342", "purpose": "Chlorpyrifos tolerances (example of revoked tolerance)" }
+  ]
+}

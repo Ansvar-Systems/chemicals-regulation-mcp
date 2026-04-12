@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Legislation xmlns="http://www.legislation.gov.uk/namespaces/legislation">
+  <Metadata>
+    <Title>The REACH etc. (Amendment etc.) (EU Exit) Regulations 2019</Title>
+    <Number>758</Number>
+    <Year>2019</Year>
+  </Metadata>
+  <Body>
+    <Part>
+      <Number>Part 1</Number>
+      <Title>Introductory</Title>
+      <P1group>
+        <Title>Citation, commencement and extent</Title>
+        <P1>
+          <Pnumber>1</Pnumber>
+          <P1para>
+            <Text>These Regulations may be cited as the REACH etc. (Amendment etc.) (EU Exit) Regulations 2019 and come into force on exit day.</Text>
+          </P1para>
+        </P1>
+      </P1group>
+      <P1group>
+        <Title>Interpretation</Title>
+        <P1>
+          <Pnumber>2</Pnumber>
+          <P1para>
+            <Text>In these Regulations "UK REACH" means the retained EU law version of Regulation (EC) No 1907/2006 as it has effect in domestic law. "DUIN" means a Downstream User Import Notification submitted to the Secretary of State.</Text>
+          </P1para>
+        </P1>
+      </P1group>
+    </Part>
+    <Part>
+      <Number>Part 2</Number>
+      <Title>Registration obligations</Title>
+      <P1group>
+        <Title>Duty to register</Title>
+        <P1>
+          <Pnumber>3</Pnumber>
+          <P1para>
+            <Text>A manufacturer or importer of a substance in quantities of one tonne or more per year must submit a registration to the Agency.</Text>
+          </P1para>
+        </P1>
+      </P1group>
+      <P1group>
+        <Title>Grandfathering of existing registrations</Title>
+        <P1>
+          <Pnumber>4</Pnumber>
+          <P1para>
+            <Text>Any substance that was registered under EU REACH and is placed on the Great Britain market by an existing registrant on exit day shall be deemed to have a transitional registration under UK REACH until the registration deadline.</Text>
+          </P1para>
+        </P1>
+      </P1group>
+    </Part>
+    <Schedules>
+      <Schedule>
+        <Number>Schedule 1</Number>
+        <Title>Information requirements for transitional registrations</Title>
+        <ScheduleBody>
+          <P1group>
+            <Title>Tonnage band requirements</Title>
+            <P1>
+              <Pnumber>1</Pnumber>
+              <P1para>
+                <Text>Registrants in the 1-10 tonne band must provide physicochemical properties and basic toxicological data within 2 years of the registration deadline.</Text>
+              </P1para>
+            </P1>
+          </P1group>
+        </ScheduleBody>
+      </Schedule>
+    </Schedules>
+  </Body>
+</Legislation>

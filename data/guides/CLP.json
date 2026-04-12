@@ -1,0 +1,85 @@
+{
+  "regulation": "CLP",
+  "short_name": "Reg (EC) 1272/2008",
+  "delegated_acts": [
+    {
+      "name": "ATP (Adaptation to Technical Progress) amendments",
+      "reference": "Various Commission Regulations",
+      "summary": "Periodic updates aligning Annex VI (harmonised classifications) with new GHS revisions and CLH dossiers. Currently at ATP 21+."
+    },
+    {
+      "name": "Annex VIII — UFI poison centre notification",
+      "reference": "Reg (EU) 2017/542",
+      "summary": "Mandates Unique Formula Identifier (UFI) and harmonised poison centre notification format for hazardous mixtures."
+    },
+    {
+      "name": "Hazard class additions for endocrine disruptors and PMT/vPvM",
+      "reference": "Reg (EU) 2023/707",
+      "summary": "Adds new hazard classes for endocrine disruptors (human health and environment), persistent/mobile/toxic, and very persistent/very mobile substances."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "substance vs mixture",
+      "threshold": "All substances and mixtures placed on the EU market",
+      "description": "CLP applies to substances and mixtures regardless of tonnage. Articles (e.g. finished products) are out of scope unless they release a substance under normal use."
+    },
+    {
+      "tier": "consumer vs industrial use",
+      "threshold": "Consumer-facing products carry stricter labelling requirements (CLP Annex II)",
+      "description": "Consumer products require child-resistant fastenings and tactile warnings for certain hazards. Industrial-only products may use abbreviated labelling under specific conditions."
+    },
+    {
+      "tier": "hazardous vs non-hazardous",
+      "threshold": "Only substances/mixtures meeting CLP criteria require classification, labelling and SDS",
+      "description": "Substances below the cut-off for any hazard class don't need a CLP label, but the underlying assessment must still be documented."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Self-classification vs harmonised C&L drift",
+      "description": "Annex VI (Table 3.1) lists harmonised classifications that override self-classification. Companies sometimes use their own self-classification when an Annex VI entry exists, which is non-compliant.",
+      "mitigation": "Check Annex VI before assigning hazard classes. Use the ECHA C&L Inventory to verify. Update SDSs whenever an ATP introduces a new harmonised classification."
+    },
+    {
+      "title": "ATP lag in supplier SDSs",
+      "description": "Each ATP has an 18-month transition period. Suppliers often delay updating SDSs until the deadline, creating a compliance gap for downstream users.",
+      "mitigation": "Track ATP publication dates and require suppliers to deliver updated SDSs before the deadline, not on it. Check Section 15 of supplier SDSs against the current ATP."
+    },
+    {
+      "title": "Mixture classification using bridging principles vs calculation",
+      "description": "For mixtures, CLP allows bridging principles (Annex I, Part 1.5) when test data is unavailable, but the calculation method must be applied correctly. Wrong concentration thresholds are a frequent error.",
+      "mitigation": "Use the ECHA Guidance on the Application of CLP Criteria when applying bridging principles. Document the rationale for each derived classification."
+    },
+    {
+      "title": "Language and pictogram requirements on multi-market labels",
+      "description": "CLP labels must be in the official language(s) of each member state where the product is placed on the market. Multi-language labels can become illegible if not designed carefully.",
+      "mitigation": "Use the CLP minimum label dimensions per Annex I Section 1.2.1.4 and verify pictogram size compliance. For e-commerce, ensure the mandatory CLP information is shown before purchase per CLP Article 17."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "REACH",
+      "relationship": "feeds_into",
+      "description": "CLP classifications feed into REACH SVHC criteria (Article 57): CMR 1A/1B substances are SVHC candidates. Annex VI harmonised classifications are the gold-standard input for REACH authorisation/restriction decisions."
+    },
+    {
+      "regulation": "POPs",
+      "relationship": "supersedes",
+      "description": "Substances listed in the POPs Regulation are subject to POPs restrictions in addition to (or instead of) CLP. For listed POPs, use of the substance is prohibited or restricted regardless of CLP classification."
+    },
+    {
+      "regulation": "RoHS",
+      "relationship": "downstream",
+      "description": "RoHS restricted substances (lead, mercury, cadmium, hex chrome, PBB, PBDE, four phthalates) are CLP-classified hazardous substances. RoHS adds product-level concentration limits in EEE on top of CLP labelling."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Purpose, scope, and relationship to other Union legislation" },
+    { "article": "4", "purpose": "General obligation to classify, label and package" },
+    { "article": "13", "purpose": "Hazard classification of substances" },
+    { "article": "17", "purpose": "Label content and format" },
+    { "article": "37", "purpose": "Procedure for harmonisation of classification (Annex VI)" },
+    { "article": "45", "purpose": "Poison centre notification (UFI / Annex VIII)" }
+  ]
+}

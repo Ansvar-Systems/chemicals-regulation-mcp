@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev, 'feat/**']
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - name: Seed raw data from test fixtures for build:db
+        run: |
+          mkdir -p data/raw
+          cp tests/fixtures/eurlex-reach-abbrev.xml data/raw/REACH.xml
+          cp tests/fixtures/eurlex-clp-abbrev.xml data/raw/CLP.xml
+          cp tests/fixtures/eurlex-pops-abbrev.xml data/raw/POPs.xml
+          cp tests/fixtures/eurlex-rohs-abbrev.xml data/raw/RoHS.xml
+          cp tests/fixtures/eurlex-elv-abbrev.xml data/raw/ELV.xml
+          cp tests/fixtures/ecfr-tsca-abbrev.json data/raw/TSCA.json
+          cp tests/fixtures/ecfr-40cfr180-abbrev.json data/raw/40_CFR_180.json
+          cp tests/fixtures/uk-legislation-abbrev.xml data/raw/UK_REACH.xml
+          cp tests/fixtures/k-reach-abbrev.html data/raw/K_REACH.html
+          cp tests/fixtures/unece-ghs-abbrev.txt data/raw/UNECE_GHS.txt
+          cp tests/fixtures/echa-svhc-abbrev.json data/raw/echa-svhc.json
+          cp tests/fixtures/echa-annex-xvii-abbrev.json data/raw/echa-annex-xvii.json
+          cp tests/fixtures/echa-annex-xiv-abbrev.json data/raw/echa-annex-xiv.json
+          cp tests/fixtures/epa-ppls-abbrev.json data/raw/epa-ppls.json
+          cp tests/fixtures/codex-mrl-abbrev.xml data/raw/codex-mrls.xml
+      - run: npm run build:db
+      - name: Database integrity check
+        run: |
+          npx tsx -e "
+            const Database = require('better-sqlite3');
+            const db = new Database('data/regulations.db', { readonly: true });
+            const ic = db.prepare('PRAGMA integrity_check').get();
+            console.log('integrity_check:', ic.integrity_check);
+            if (ic.integrity_check !== 'ok') process.exit(1);
+            const jm = db.prepare('PRAGMA journal_mode').get();
+            console.log('journal_mode:', jm.journal_mode);
+            if (jm.journal_mode !== 'delete') process.exit(1);
+            db.close();
+          "
+      - run: npm run coverage:update
+      - run: npm run coverage:verify

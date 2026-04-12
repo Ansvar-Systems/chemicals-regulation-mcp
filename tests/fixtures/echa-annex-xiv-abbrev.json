@@ -1,0 +1,33 @@
+{
+  "retrieved_at": "2026-04-11",
+  "source_url": "https://echa.europa.eu/authorisation-list",
+  "entries": [
+    {
+      "entry_number": "4",
+      "cas": "117-81-7",
+      "name": "Bis(2-ethylhexyl) phthalate (DEHP)",
+      "sunset_date": "2015-02-21",
+      "latest_application_date": "2013-08-21",
+      "intrinsic_property": "Toxic for reproduction (Article 57(c))",
+      "exempted_uses": "Uses in the immediate packaging of medicinal products"
+    },
+    {
+      "entry_number": "14",
+      "cas": "71-43-2",
+      "name": "Benzene",
+      "sunset_date": "2015-02-21",
+      "latest_application_date": "2013-08-21",
+      "intrinsic_property": "Carcinogenic (Article 57(a))",
+      "exempted_uses": ""
+    },
+    {
+      "entry_number": "31",
+      "cas": "7775-11-3",
+      "name": "Sodium chromate",
+      "sunset_date": "2019-09-21",
+      "latest_application_date": "2018-03-21",
+      "intrinsic_property": "Carcinogenic, mutagenic, toxic for reproduction (Article 57(a,b,c))",
+      "exempted_uses": ""
+    }
+  ]
+}

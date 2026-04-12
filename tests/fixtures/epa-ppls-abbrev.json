@@ -1,0 +1,9 @@
+{
+  "retrieved_at": "2026-04-11",
+  "source_url": "https://ordspub.epa.gov/ords/pesticides/f?p=PPLS:1",
+  "actives": [
+    { "cas": "1071-83-6", "name": "Glyphosate", "approval_status": "approved", "approval_date": "1974-01-01" },
+    { "cas": "2921-88-2", "name": "Chlorpyrifos", "approval_status": "not_approved", "approval_date": "1965-01-01", "expiry_date": "2022-02-28" },
+    { "cas": "333-41-5", "name": "Diazinon", "approval_status": "not_approved", "approval_date": "1952-01-01", "expiry_date": "2004-12-31" }
+  ]
+}

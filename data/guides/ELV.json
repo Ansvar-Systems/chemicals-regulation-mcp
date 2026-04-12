@@ -1,0 +1,90 @@
+{
+  "regulation": "ELV",
+  "short_name": "Directive 2000/53/EC",
+  "delegated_acts": [
+    {
+      "name": "Annex II exemption amendments",
+      "reference": "Various Commission Decisions and Delegated Directives",
+      "summary": "Annex II lists specific applications where lead, mercury, cadmium, and hexavalent chromium are exempt from the restriction. Exemptions are reviewed periodically and expire on fixed dates; new delegated acts extend, narrow, or revoke them."
+    },
+    {
+      "name": "Recycling/recovery target updates",
+      "reference": "Directive 2005/64/EC and subsequent amendments",
+      "summary": "Sets vehicle type-approval requirements for reusability, recyclability, and recoverability. Targets: 85% reuse/recycling and 95% reuse/recovery by weight per vehicle since 2015."
+    },
+    {
+      "name": "Proposed ELV Regulation replacement",
+      "reference": "COM(2023) 451",
+      "summary": "The Commission proposed replacing Directive 2000/53/EC with a regulation that merges ELV with the 3R type-approval directive. Expected to add substance restrictions aligned with REACH and introduce mandatory recycled content requirements."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "M1 and N1 vehicles",
+      "threshold": "Passenger cars and light commercial vehicles",
+      "description": "The directive applies to category M1 (passenger, up to 8 seats + driver) and N1 (goods, up to 3.5 tonnes) vehicles. These represent the vast majority of end-of-life vehicles in the EU."
+    },
+    {
+      "tier": "three-wheel motor vehicles",
+      "threshold": "As defined in Directive 2002/24/EC (excluding motor tricycles)",
+      "description": "Three-wheel vehicles are in scope but motor tricycles are explicitly excluded. The distinction depends on the vehicle category definition in the type-approval framework."
+    },
+    {
+      "tier": "spare parts and historical vehicles",
+      "threshold": "Parts for vehicles already on the market; vehicles of historic interest",
+      "description": "Replacement parts for vehicles placed on the market before the substance restriction date may contain restricted substances. Vehicles of historic interest (registered in a Member State historic register) are broadly exempt."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Annex II exemption expiry tracking",
+      "description": "Each Annex II exemption has a specific expiry date. When an exemption expires without renewal, the substance restriction applies immediately to new vehicles. Manufacturers sometimes miss expiry dates because the Commission review process can take years.",
+      "mitigation": "Maintain a tracking sheet of all Annex II exemptions used in vehicle components. Monitor the Commission's review consultations (published on the DG ENV ELV webpage) and plan substitution timelines at least 24 months before expiry."
+    },
+    {
+      "title": "Motorcycles and heavy vehicles out of scope",
+      "description": "Motorcycles (L-category), heavy goods vehicles (N2/N3), and buses (M2/M3) are NOT covered by the ELV Directive. Applying ELV substance restrictions to these vehicle categories is incorrect — they have separate frameworks.",
+      "mitigation": "Verify the vehicle category before applying ELV requirements. For motorcycles, check the Battery Directive and REACH restrictions instead. The proposed ELV Regulation (COM(2023) 451) may expand scope."
+    },
+    {
+      "title": "Homogeneous material vs component-level confusion",
+      "description": "Like RoHS, ELV substance limits apply at the homogeneous material level, not per component. A single coating, solder joint, or alloy must individually meet the 0.1% (Pb, Hg, Cr6+) or 0.01% (Cd) threshold.",
+      "mitigation": "Test at the homogeneous material level. Whole-component XRF screening is for initial triage; positive results need wet-chemistry confirmation per standard analytical methods."
+    },
+    {
+      "title": "Dual RoHS/ELV scope for vehicle-mounted electronics",
+      "description": "Electronic equipment installed in vehicles may fall under both RoHS and ELV. The stricter restriction applies. Some manufacturers wrongly assume vehicle integration removes RoHS applicability.",
+      "mitigation": "Check both directives. RoHS excludes large-scale fixed installations and non-road mobile machinery, but vehicle-mounted aftermarket electronics can be in scope of both."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "RoHS",
+      "relationship": "analogous",
+      "description": "Both restrict Pb, Hg, Cd, Cr6+ but in different product scopes (EEE vs vehicles). Vehicle-mounted electronics may be subject to both. The proposed ELV Regulation aims to align substance restrictions more closely with REACH."
+    },
+    {
+      "regulation": "REACH",
+      "relationship": "complementary",
+      "description": "REACH Annex XVII restrictions apply to vehicle materials where ELV does not specifically restrict a substance. REACH SVHC requirements (Article 33 communication duty) apply to vehicle components containing SVHCs above 0.1%."
+    },
+    {
+      "regulation": "WEEE",
+      "relationship": "analogous",
+      "description": "WEEE handles end-of-life electronics; ELV handles end-of-life vehicles. Both aim to increase recycling rates and restrict hazardous substances. The proposed ELV Regulation adds WEEE-style producer responsibility for vehicles."
+    },
+    {
+      "regulation": "POPs",
+      "relationship": "supersedes_for_listed",
+      "description": "POPs substances (e.g., short-chain chlorinated paraffins formerly used as flame retardants in vehicle interiors) are prohibited under the POPs Regulation regardless of ELV exemptions."
+    }
+  ],
+  "key_articles": [
+    { "article": "1", "purpose": "Objectives — waste prevention, reuse, recycling and recovery of ELVs" },
+    { "article": "2", "purpose": "Definitions — vehicle categories, end-of-life vehicle, treatment" },
+    { "article": "4", "purpose": "Prevention — heavy metal restrictions and Annex II exemptions" },
+    { "article": "5", "purpose": "Collection — free take-back of ELVs from last holder" },
+    { "article": "6", "purpose": "Treatment — depollution and dismantling requirements (Annex I)" },
+    { "article": "7", "purpose": "Reuse, recycling and recovery targets (85%/95%)" }
+  ]
+}
