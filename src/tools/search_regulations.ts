@@ -23,6 +23,10 @@ export function searchRegulations(
 ): { results: Array<SearchResult & { _citation: Citation }>; _meta: ReturnType<typeof responseMeta>['_meta'] } {
   const input = SearchRegulationsInput.parse(raw);
 
+  // Escape FTS5 special syntax by wrapping in double quotes (phrase search).
+  // Internal double quotes are doubled per FTS5 escaping rules.
+  const safeQuery = '"' + input.query.replace(/"/g, '""') + '"';
+
   let sql = `
     SELECT a.regulation_id, a.article_number, a.title_en,
            snippet(articles_fts, 3, '<b>', '</b>', '...', 32) AS snippet,
@@ -31,7 +35,7 @@ export function searchRegulations(
     JOIN articles a ON a.id = articles_fts.rowid
     WHERE articles_fts MATCH ?
   `;
-  const params: unknown[] = [input.query];
+  const params: unknown[] = [safeQuery];
 
   if (input.regulation) {
     sql += ' AND a.regulation_id = ?';
