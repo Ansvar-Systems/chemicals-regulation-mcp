@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev, 'feat/**']
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run build:db
+      - name: Database integrity check
+        run: |
+          npx tsx -e "
+            const Database = require('better-sqlite3');
+            const db = new Database('data/regulations.db', { readonly: true });
+            const ic = db.prepare('PRAGMA integrity_check').get();
+            console.log('integrity_check:', ic.integrity_check);
+            if (ic.integrity_check !== 'ok') process.exit(1);
+            const jm = db.prepare('PRAGMA journal_mode').get();
+            console.log('journal_mode:', jm.journal_mode);
+            if (jm.journal_mode !== 'delete') process.exit(1);
+            db.close();
+          "
+      - run: npm run coverage:update
+      - run: npm run coverage:verify
