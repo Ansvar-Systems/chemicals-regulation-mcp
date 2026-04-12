@@ -7,6 +7,7 @@ import { ingestEurLex } from './ingest-eurlex.js';
 import { ingestEcfr } from './ingest-ecfr.js';
 import type { EcfrDocument } from './ingest-ecfr.js';
 import { ingest40Cfr180 } from './ingest-40cfr180.js';
+import { ingestUkLegislation } from './ingest-uk-legislation.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -108,6 +109,30 @@ async function buildDatabase(): Promise<void> {
         console.log('Ingested 40_CFR_180');
       }
     }
+
+    // Helper: ingest a UK legislation source if its raw XML file exists.
+    const ingestUkFromRaw = (id: RegulationId): void => {
+      const xmlPath = join(ROOT, 'data', 'raw', `${id}.xml`);
+      if (!existsSync(xmlPath)) {
+        console.warn(`Warning: ${xmlPath} not found — run 'npm run ingest:fetch' first`);
+        return;
+      }
+      const manifest = REGULATIONS_MANIFEST.find((m) => m.id === id);
+      if (!manifest) {
+        console.warn(`Warning: no manifest entry for ${id}, skipping ingestion`);
+        return;
+      }
+      const xml = readFileSync(xmlPath, 'utf-8');
+      ingestUkLegislation(db, {
+        id: manifest.id,
+        xml,
+        source_url: manifest.source_url,
+        source_version: manifest.effective_date,
+      });
+      console.log(`Ingested ${id}`);
+    };
+
+    ingestUkFromRaw('UK_REACH');
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');
