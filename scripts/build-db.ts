@@ -6,6 +6,7 @@ import type { RegulationId } from '../src/types.js';
 import { ingestEurLex } from './ingest-eurlex.js';
 import { ingestEcfr } from './ingest-ecfr.js';
 import type { EcfrDocument } from './ingest-ecfr.js';
+import { ingest40Cfr180 } from './ingest-40cfr180.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -92,6 +93,21 @@ async function buildDatabase(): Promise<void> {
     };
 
     ingestEcfrFromRaw('TSCA');
+
+    // 40 CFR 180 uses the extended wrapper that also populates the mrls table
+    const cfr180Path = join(ROOT, 'data', 'raw', '40_CFR_180.json');
+    if (existsSync(cfr180Path)) {
+      const cfr180Manifest = REGULATIONS_MANIFEST.find((m) => m.id === '40_CFR_180');
+      if (cfr180Manifest) {
+        const doc: EcfrDocument = JSON.parse(readFileSync(cfr180Path, 'utf-8'));
+        ingest40Cfr180(db, {
+          ecfrDocument: doc,
+          source_url: cfr180Manifest.source_url,
+          source_version: cfr180Manifest.effective_date,
+        });
+        console.log('Ingested 40_CFR_180');
+      }
+    }
 
     const setMeta = db.prepare('INSERT INTO db_metadata (key, value) VALUES (?, ?)');
     setMeta.run('schema_version', '1');

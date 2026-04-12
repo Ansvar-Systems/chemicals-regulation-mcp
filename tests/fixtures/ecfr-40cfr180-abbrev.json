@@ -1,0 +1,33 @@
+{
+  "title": 40,
+  "chapter": "I",
+  "subchapter": "E",
+  "parts": [
+    {
+      "part": "180",
+      "subpart": "Tolerances and Exemptions for Pesticide Chemical Residues in Food",
+      "sections": [
+        {
+          "section": "180.3",
+          "heading": "Tolerances for related pesticide chemicals",
+          "body": "Tolerances are established for residues of pesticide chemicals in or on raw agricultural commodities and processed foods. Where tolerances are established for a parent compound, they include residues of its metabolites and degradates unless specifically excluded."
+        },
+        {
+          "section": "180.364",
+          "heading": "Glyphosate; tolerances for residues",
+          "body": "Tolerances are established for residues of glyphosate (N-(phosphonomethyl)glycine) in or on the following commodities: Corn, grain 5.0 ppm; Soybean 20.0 ppm; Wheat, grain 30.0 ppm."
+        },
+        {
+          "section": "180.342",
+          "heading": "Chlorpyrifos; tolerances for residues",
+          "body": "Tolerances are revoked for residues of chlorpyrifos (O,O-diethyl O-(3,5,6-trichloro-2-pyridinyl) phosphorothioate) in or on all food commodities. Previously established tolerances: Apple 0.01 ppm; Citrus, fruit 1.0 ppm."
+        },
+        {
+          "section": "180.41",
+          "heading": "Crop group tolerances",
+          "body": "Tolerances may be established for a crop group or crop subgroup as defined in 40 CFR 180.41(c). A tolerance established for a crop group applies to all commodities within that group."
+        }
+      ]
+    }
+  ]
+}
