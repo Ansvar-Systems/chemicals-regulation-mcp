@@ -1,0 +1,121 @@
+{
+  "scope_statement": "Cross-jurisdictional chemicals regulation covering REACH, CLP, TSCA, GHS, and pesticide MRLs from US EPA and Codex Alimentarius.",
+  "scope_exclusions": [
+    "EU pesticide rules (see eu-pesticide-mcp)",
+    "Per-country pesticide authorisation (see agriculture MCPs)",
+    "Non-English regulatory text",
+    "Chemical weapons and dual-use export control (see chemical-weapons-dual-use-mcp)"
+  ],
+  "sources": [
+    {
+      "name": "40_CFR_180",
+      "expected_items": 4,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 4
+    },
+    {
+      "name": "CLP",
+      "expected_items": 3,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 3
+    },
+    {
+      "name": "ELV",
+      "expected_items": 4,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 4
+    },
+    {
+      "name": "K_REACH",
+      "expected_items": 4,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 4
+    },
+    {
+      "name": "POPs",
+      "expected_items": 3,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 3
+    },
+    {
+      "name": "REACH",
+      "expected_items": 3,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 3
+    },
+    {
+      "name": "RoHS",
+      "expected_items": 4,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 4
+    },
+    {
+      "name": "TSCA",
+      "expected_items": 6,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 6
+    },
+    {
+      "name": "UK_REACH",
+      "expected_items": 5,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 5
+    },
+    {
+      "name": "UNECE_GHS",
+      "expected_items": 6,
+      "measurement_unit": "articles",
+      "last_verified": "2026-04-12",
+      "verification_method": "db_count",
+      "item_count": 6
+    }
+  ],
+  "tools": [
+    "list_regulations",
+    "check_applicability",
+    "get_article",
+    "get_recital",
+    "get_definitions",
+    "search_regulations",
+    "check_substance_status",
+    "compare_jurisdictions",
+    "get_evidence_requirements",
+    "map_controls",
+    "lookup_pesticide_active_substance",
+    "get_mrl",
+    "compare_mrls",
+    "search_mrls",
+    "list_commodities",
+    "list_sources",
+    "check_data_freshness",
+    "about",
+    "get_regulation_guide"
+  ],
+  "summary": {
+    "total_items": 62,
+    "regulations": 10,
+    "substance_statuses": 9,
+    "mrls": 8,
+    "pesticide_actives": 3,
+    "commodities": 24,
+    "evidence_requirements": 5
+  }
+}
