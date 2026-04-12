@@ -40,3 +40,8 @@ export function withCitationPerItem<T extends object>(
 ): Array<T & { _citation: Citation }> {
   return items.map((item) => ({ ...item, _citation: build(item) }));
 }
+
+/** Escape SQL LIKE wildcards (% and _) in user input before wrapping with %...%. */
+export function escapeLike(s: string): string {
+  return s.replace(/[%_]/g, '\\$&');
+}

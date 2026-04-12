@@ -1,7 +1,7 @@
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import type { Mrl } from '../types.js';
-import { responseMeta, withCitationPerItem, type Citation } from '../meta-envelope.js';
+import { responseMeta, withCitationPerItem, escapeLike, type Citation } from '../meta-envelope.js';
 
 export const CompareMrlsInput = z.object({
   substance: z.string(),
@@ -31,7 +31,7 @@ export function compareMrls(
       AND substance_name LIKE ? COLLATE NOCASE
       AND commodity_name LIKE ? COLLATE NOCASE
     LIMIT 1
-  `).get(`%${input.substance}%`, `%${input.commodity}%`) as Mrl | undefined;
+  `).get(`%${escapeLike(input.substance)}%`, `%${escapeLike(input.commodity)}%`) as Mrl | undefined;
 
   if (usMrl) {
     rows.push({
@@ -50,7 +50,7 @@ export function compareMrls(
       AND substance_name LIKE ? COLLATE NOCASE
       AND commodity_name LIKE ? COLLATE NOCASE
     LIMIT 1
-  `).get(`%${input.substance}%`, `%${input.commodity}%`) as Mrl | undefined;
+  `).get(`%${escapeLike(input.substance)}%`, `%${escapeLike(input.commodity)}%`) as Mrl | undefined;
 
   if (codexMrl) {
     rows.push({

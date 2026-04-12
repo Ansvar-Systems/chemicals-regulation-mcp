@@ -1,7 +1,7 @@
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import type { SubstanceStatus } from '../types.js';
-import { responseMeta, withCitationPerItem, type Citation } from '../meta-envelope.js';
+import { responseMeta, withCitationPerItem, escapeLike, type Citation } from '../meta-envelope.js';
 
 export const MapControlsInput = z.object({
   query: z.string(),
@@ -33,7 +33,7 @@ export function mapControls(
   } else {
     statuses = db
       .prepare('SELECT * FROM substance_statuses WHERE substance_name LIKE ?')
-      .all(`%${input.query}%`) as SubstanceStatus[];
+      .all(`%${escapeLike(input.query)}%`) as SubstanceStatus[];
   }
 
   const mappings: ControlMapping[] = [];

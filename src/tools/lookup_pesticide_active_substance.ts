@@ -1,7 +1,7 @@
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import type { PesticideActive } from '../types.js';
-import { responseMeta, withCitationPerItem, type Citation } from '../meta-envelope.js';
+import { responseMeta, withCitationPerItem, escapeLike, type Citation } from '../meta-envelope.js';
 
 export const LookupPesticideActiveSubstanceInput = z.object({
   name_or_cas: z.string(),
@@ -29,7 +29,7 @@ export function lookupPesticideActiveSubstance(
   // Query pesticide_actives table
   const actives = isCas
     ? db.prepare('SELECT * FROM pesticide_actives WHERE cas = ?').all(query) as PesticideActive[]
-    : db.prepare('SELECT * FROM pesticide_actives WHERE name LIKE ? COLLATE NOCASE').all(`%${query}%`) as PesticideActive[];
+    : db.prepare('SELECT * FROM pesticide_actives WHERE name LIKE ? COLLATE NOCASE').all(`%${escapeLike(query)}%`) as PesticideActive[];
 
   for (const a of actives) {
     rows.push({
@@ -44,7 +44,7 @@ export function lookupPesticideActiveSubstance(
   // Check MRL presence in Codex as an indicator of international status
   const mrlCheck = isCas
     ? db.prepare("SELECT DISTINCT substance_name FROM mrls WHERE substance_cas = ? AND source = 'CODEX' LIMIT 1").get(query) as { substance_name: string } | undefined
-    : db.prepare("SELECT DISTINCT substance_name, substance_cas FROM mrls WHERE substance_name LIKE ? AND source = 'CODEX' LIMIT 1").get(`%${query}%`) as { substance_name: string; substance_cas: string } | undefined;
+    : db.prepare("SELECT DISTINCT substance_name, substance_cas FROM mrls WHERE substance_name LIKE ? AND source = 'CODEX' LIMIT 1").get(`%${escapeLike(query)}%`) as { substance_name: string; substance_cas: string } | undefined;
 
   if (mrlCheck && !rows.some((r) => r.jurisdiction_id === 'INTL')) {
     rows.push({

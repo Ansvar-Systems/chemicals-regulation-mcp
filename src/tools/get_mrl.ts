@@ -1,7 +1,7 @@
 import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import type { Mrl } from '../types.js';
-import { responseMeta, withCitation, type Citation } from '../meta-envelope.js';
+import { responseMeta, withCitation, escapeLike, type Citation } from '../meta-envelope.js';
 
 export const GetMrlInput = z.object({
   substance: z.string(),
@@ -42,7 +42,7 @@ export function getMrl(
       AND (substance_name LIKE ? COLLATE NOCASE OR substance_cas = ?)
       AND commodity_name LIKE ? COLLATE NOCASE
     LIMIT 1
-  `).get(source, jurisdictionId, `%${input.substance}%`, input.substance, `%${input.commodity}%`) as Mrl | undefined;
+  `).get(source, jurisdictionId, `%${escapeLike(input.substance)}%`, input.substance, `%${escapeLike(input.commodity)}%`) as Mrl | undefined;
 
   if (!mrl) {
     throw new Error(`No MRL found for ${input.substance} / ${input.commodity} in ${input.jurisdiction}`);
