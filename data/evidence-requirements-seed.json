@@ -1,0 +1,42 @@
+[
+  {
+    "regulation_id": "REACH",
+    "topic": "registration dossier",
+    "summary": "Technical dossier required for substances manufactured or imported at >= 1 tonne/year per registrant.",
+    "required_documents": ["IUCLID dossier", "Chemical Safety Report (CSR, for >= 10 tpa)", "Safety Data Sheet (SDS)", "Exposure scenarios (for >= 10 tpa)"],
+    "procedure": "Submit via REACH-IT to ECHA. Joint submission with co-registrants is mandatory (one-substance-one-registration). Lead registrant submits full dossier; members submit individual CSRs.",
+    "article_refs": ["5", "7", "10", "14"]
+  },
+  {
+    "regulation_id": "REACH",
+    "topic": "authorisation application",
+    "summary": "Application for continued use of Annex XIV (authorisation list) substances after sunset date.",
+    "required_documents": ["Analysis of alternatives", "Substitution plan (if alternatives exist)", "Socio-economic analysis", "Risk assessment with exposure scenarios"],
+    "procedure": "Submit to ECHA at least 18 months before latest application date (Article 62). ECHA's RAC and SEAC committees evaluate within 10 months. Commission decides.",
+    "article_refs": ["57", "58", "60", "62"]
+  },
+  {
+    "regulation_id": "REACH",
+    "topic": "restriction dossier",
+    "summary": "Annex XV restriction proposal for substances posing an unacceptable risk to human health or the environment.",
+    "required_documents": ["Annex XV dossier", "Risk assessment", "Socio-economic assessment", "Analysis of alternatives", "Stakeholder consultation responses"],
+    "procedure": "Member State or ECHA prepares Annex XV dossier. 6-month public consultation. RAC and SEAC opinions. Commission decides via comitology (Annex XVII amendment).",
+    "article_refs": ["68", "69", "73"]
+  },
+  {
+    "regulation_id": "TSCA",
+    "topic": "PMN",
+    "summary": "Premanufacture Notice required at least 90 days before manufacturing or importing a new chemical substance.",
+    "required_documents": ["PMN form (EPA 7710-25)", "Chemical identity and structure", "Known production volume", "Available test data", "Worker exposure assessment"],
+    "procedure": "Submit electronically via CDX. EPA reviews within 90-day window and may issue a consent order, SNUR, Section 5(e) order, or allow manufacture to proceed.",
+    "article_refs": ["720.22", "720.40", "720.45"]
+  },
+  {
+    "regulation_id": "TSCA",
+    "topic": "CBI claim",
+    "summary": "Confidential Business Information claim to protect chemical identity or use information on the TSCA Inventory.",
+    "required_documents": ["Substantiation statement", "Generic chemical name for public listing", "Specific chemical identity (confidential portion)", "Certification of truthfulness"],
+    "procedure": "CBI claims are submitted with the PMN or CDR submission. Under 2016 LCSA amendments, claims expire after 10 years and must be reasserted. EPA sends expiry notices 60 days before.",
+    "article_refs": ["720.85"]
+  }
+]

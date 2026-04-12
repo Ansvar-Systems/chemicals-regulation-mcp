@@ -21,6 +21,8 @@ import type { PplsActive } from './ingest-epa-ppls.js';
 import { ingestCodexMrls } from './ingest-codex-mrls.js';
 import { seedCommodities } from './seed-commodities.js';
 import type { CommodityEntry } from './seed-commodities.js';
+import { seedEvidenceRequirements } from './seed-evidence-requirements.js';
+import type { EvidenceRequirementSeed } from './seed-evidence-requirements.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -217,6 +219,14 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(annexXivPath, 'utf-8')) as { entries: AnnexXivEntry[] };
       ingestEchaAnnexXiv(db, { entries, source_url: 'https://echa.europa.eu/authorisation-list' });
       console.log('Ingested Annex XIV');
+    }
+
+    // Seed evidence requirements
+    const evidenceSeedPath = join(ROOT, 'data', 'evidence-requirements-seed.json');
+    if (existsSync(evidenceSeedPath)) {
+      const entries = JSON.parse(readFileSync(evidenceSeedPath, 'utf-8')) as EvidenceRequirementSeed[];
+      seedEvidenceRequirements(db, entries);
+      console.log('Seeded evidence requirements');
     }
 
     // Seed commodity codes

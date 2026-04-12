@@ -8,6 +8,8 @@ import { ingestEchaSvhc } from '../../scripts/ingest-echa-svhc.js';
 import { ingestEchaAnnexXvii } from '../../scripts/ingest-echa-annex-xvii.js';
 import { ingestEchaAnnexXiv } from '../../scripts/ingest-echa-annex-xiv.js';
 import type { EcfrDocument } from '../../scripts/ingest-ecfr.js';
+import { seedEvidenceRequirements } from '../../scripts/seed-evidence-requirements.js';
+import type { EvidenceRequirementSeed } from '../../scripts/seed-evidence-requirements.js';
 
 const __dirname = here(import.meta.url);
 const ROOT = join(__dirname, '../..');
@@ -68,6 +70,11 @@ export function createTestDb(): Database.Database {
 
   const xiv = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/echa-annex-xiv-abbrev.json'), 'utf-8'));
   ingestEchaAnnexXiv(db, { entries: xiv.entries, source_url: xiv.source_url });
+
+  // Seed evidence requirements
+  const evidencePath = join(ROOT, 'data/evidence-requirements-seed.json');
+  const evidenceEntries = JSON.parse(readFileSync(evidencePath, 'utf-8')) as EvidenceRequirementSeed[];
+  seedEvidenceRequirements(db, evidenceEntries);
 
   return db;
 }

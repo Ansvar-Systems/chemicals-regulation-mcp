@@ -173,3 +173,14 @@ CREATE TRIGGER IF NOT EXISTS mrls_au AFTER UPDATE ON mrls BEGIN
   INSERT INTO mrls_fts(rowid, substance_name, commodity_name)
   VALUES (new.id, new.substance_name, new.commodity_name);
 END;
+
+CREATE TABLE IF NOT EXISTS evidence_requirements (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  regulation_id TEXT NOT NULL REFERENCES regulations(id),
+  topic         TEXT NOT NULL,
+  summary       TEXT NOT NULL,
+  required_documents TEXT NOT NULL,  -- JSON array
+  procedure     TEXT NOT NULL,
+  article_refs  TEXT,                 -- JSON array of article numbers
+  UNIQUE(regulation_id, topic)
+);
