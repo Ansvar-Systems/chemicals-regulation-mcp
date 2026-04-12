@@ -60,14 +60,68 @@ export function buildServer(opts: BuildServerOptions): ChemicalsRegulationServer
     },
     async callTool(name: string, input: unknown): Promise<unknown> {
       const handler = TOOL_REGISTRY[name];
-      if (!handler) throw new Error(`Unknown tool: ${name}`);
-      return handler(db, input);
+      if (!handler) {
+        return {
+          content: [{ type: 'text', text: `Unknown tool: ${name}` }],
+          isError: true,
+        };
+      }
+      try {
+        return handler(db, input);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        return {
+          content: [{ type: 'text', text: message }],
+          isError: true,
+        };
+      }
     },
   };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  // Runtime entry point — wires stdio + HTTP transports via @modelcontextprotocol/sdk.
-  // Transport wiring is done in Task 66; this placeholder lets `npm start` not crash.
-  console.log('chemicals-regulation-mcp placeholder — transport wiring in Task 66');
+  (async () => {
+    const { Server } = await import('@modelcontextprotocol/sdk/server/index.js');
+    const { StdioServerTransport } = await import('@modelcontextprotocol/sdk/server/stdio.js');
+    const { openDatabase } = await import('./db.js');
+
+    const db = openDatabase();
+    const handlers = buildServer({ db });
+
+    const server = new Server(
+      { name: 'chemicals-regulation-mcp', version: '0.1.0' },
+      { capabilities: { tools: {} } },
+    );
+
+    server.setRequestHandler(
+      { method: 'tools/list' } as never,
+      async () => ({
+        tools: handlers.listToolNames().map((name) => ({
+          name,
+          description: `chemicals-regulation-mcp tool: ${name}`,
+          inputSchema: { type: 'object' as const },
+        })),
+      }),
+    );
+
+    server.setRequestHandler(
+      { method: 'tools/call' } as never,
+      async (request: { params: { name: string; arguments?: unknown } }) => {
+        const result = await handlers.callTool(
+          request.params.name,
+          request.params.arguments ?? {},
+        );
+        // If the result is already an MCP error response, return as-is
+        if (result && typeof result === 'object' && 'isError' in result) {
+          return result;
+        }
+        return {
+          content: [{ type: 'text', text: JSON.stringify(result) }],
+        };
+      },
+    );
+
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+  })();
 }
