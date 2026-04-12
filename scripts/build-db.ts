@@ -9,6 +9,7 @@ import type { EcfrDocument } from './ingest-ecfr.js';
 import { ingest40Cfr180 } from './ingest-40cfr180.js';
 import { ingestUkLegislation } from './ingest-uk-legislation.js';
 import { ingestKReach } from './ingest-k-reach.js';
+import { ingestUneceGhs } from './ingest-unece-ghs.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -148,6 +149,21 @@ async function buildDatabase(): Promise<void> {
           source_version: kReachManifest.effective_date,
         });
         console.log('Ingested K_REACH');
+      }
+    }
+
+    // UNECE GHS from pre-extracted text
+    const ghsPath = join(ROOT, 'data', 'raw', 'UNECE_GHS.txt');
+    if (existsSync(ghsPath)) {
+      const ghsManifest = REGULATIONS_MANIFEST.find((m) => m.id === 'UNECE_GHS');
+      if (ghsManifest) {
+        const text = readFileSync(ghsPath, 'utf-8');
+        ingestUneceGhs(db, {
+          text,
+          source_url: ghsManifest.source_url,
+          source_version: ghsManifest.effective_date,
+        });
+        console.log('Ingested UNECE_GHS');
       }
     }
 

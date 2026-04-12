@@ -120,6 +120,17 @@ export const REGULATIONS_MANIFEST: RegulationManifestEntry[] = [
     effective_date: '1972-01-01',
   },
   {
+    id: 'UNECE_GHS',
+    official_id: 'ST/SG/AC.10/30/Rev.10',
+    jurisdiction_id: 'INTL',
+    title_en: 'UNECE GHS — Globally Harmonized System of Classification and Labelling of Chemicals (Purple Book)',
+    summary_en: 'International standard for chemical hazard classification and communication, implemented via CLP (EU), OSHA HCS (US), and national laws worldwide.',
+    source: 'UNECE',
+    source_url: 'https://unece.org/transport/standards/transport/dangerous-goods/ghs-rev10-2023',
+    in_force_date: '2003-07-01',
+    effective_date: '2023-01-01',
+  },
+  {
     id: 'CODEX_MRL',
     official_id: 'Codex Alimentarius MRL framework',
     jurisdiction_id: 'INTL',
