@@ -117,22 +117,85 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 0;
     if (port > 0) {
       // HTTP transport for Docker / remote deployment
+      // Per-session pattern: each initialize creates a new Server + Transport pair.
       const { StreamableHTTPServerTransport } = await import('@modelcontextprotocol/sdk/server/streamableHttp.js');
       const { createServer } = await import('node:http');
       const { randomUUID } = await import('node:crypto');
 
-      const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: () => randomUUID(),
-      });
-      await server.connect(transport);
+      const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+      const sessions = new Map<string, InstanceType<typeof StreamableHTTPServerTransport>>();
+
+      const { Server: McpServer } = await import('@modelcontextprotocol/sdk/server/index.js');
+
+      function createMcpServer() {
+        const s = new McpServer(
+          { name: 'chemicals-regulation-mcp', version: '0.1.0' },
+          { capabilities: { tools: {} } },
+        );
+        s.setRequestHandler(ListToolsRequestSchema, async () => ({
+          tools: handlers.listToolNames().map((name) => ({
+            name,
+            description: `chemicals-regulation-mcp tool: ${name}`,
+            inputSchema: { type: 'object' as const },
+          })),
+        }));
+        s.setRequestHandler(CallToolRequestSchema, async (request) => {
+          const result = await handlers.callTool(request.params.name, request.params.arguments ?? {});
+          if (result && typeof result === 'object' && 'isError' in result) {
+            return result as { content: Array<{ type: string; text: string }>; isError: boolean };
+          }
+          return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] };
+        });
+        return s;
+      }
 
       const httpServer = createServer(async (req, res) => {
-        if (req.url === '/health') {
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, mcp-session-id');
+        res.setHeader('Access-Control-Expose-Headers', 'mcp-session-id');
+
+        if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
+
+        const url = new URL(req.url ?? '/', `http://localhost:${port}`);
+
+        if (url.pathname === '/health') {
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ status: 'ok' }));
+          res.end(JSON.stringify({ status: 'ok', server: 'chemicals-regulation-mcp', version: '0.1.0' }));
           return;
         }
-        await transport.handleRequest(req, res);
+
+        if (url.pathname === '/mcp' || url.pathname === '/') {
+          const sessionId = (() => {
+            const raw = req.headers['mcp-session-id'] as string | undefined;
+            return raw && UUID_RE.test(raw) ? raw : undefined;
+          })();
+
+          if (sessionId && sessions.has(sessionId)) {
+            await sessions.get(sessionId)!.handleRequest(req, res);
+            return;
+          }
+
+          if (req.method === 'POST') {
+            const newId = randomUUID();
+            const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => newId });
+            sessions.set(newId, transport);
+            transport.onclose = () => { sessions.delete(newId); };
+            const s = createMcpServer();
+            await s.connect(transport);
+            await transport.handleRequest(req, res);
+            return;
+          }
+
+          if (req.method === 'GET') {
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ name: 'chemicals-regulation-mcp', version: '0.1.0', transport: 'streamable-http' }));
+            return;
+          }
+        }
+
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Not found' }));
       });
 
       httpServer.listen(port, () => {
