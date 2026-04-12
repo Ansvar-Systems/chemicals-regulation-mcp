@@ -26,10 +26,11 @@ describe('buildServer', () => {
     source_version: '2026-04-11',
   });
 
-  it('registers all 10 general regulatory tools', () => {
+  it('registers all 15 tools (10 general + 5 pesticide)', () => {
     const server = buildServer({ db });
     const names = server.listToolNames();
-    expect(names).toHaveLength(10);
+    expect(names).toHaveLength(15);
+    // General
     expect(names).toContain('list_regulations');
     expect(names).toContain('check_applicability');
     expect(names).toContain('get_article');
@@ -40,6 +41,12 @@ describe('buildServer', () => {
     expect(names).toContain('compare_jurisdictions');
     expect(names).toContain('get_evidence_requirements');
     expect(names).toContain('map_controls');
+    // Pesticide
+    expect(names).toContain('lookup_pesticide_active_substance');
+    expect(names).toContain('get_mrl');
+    expect(names).toContain('compare_mrls');
+    expect(names).toContain('search_mrls');
+    expect(names).toContain('list_commodities');
   });
 
   it('dispatches list_regulations', async () => {

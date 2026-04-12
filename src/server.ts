@@ -9,6 +9,11 @@ import { checkSubstanceStatus } from './tools/check_substance_status.js';
 import { compareJurisdictions } from './tools/compare_jurisdictions.js';
 import { getEvidenceRequirements } from './tools/get_evidence_requirements.js';
 import { mapControls } from './tools/map_controls.js';
+import { lookupPesticideActiveSubstance } from './tools/lookup_pesticide_active_substance.js';
+import { getMrl } from './tools/get_mrl.js';
+import { compareMrls } from './tools/compare_mrls.js';
+import { searchMrls } from './tools/search_mrls.js';
+import { listCommodities } from './tools/list_commodities.js';
 
 export interface BuildServerOptions {
   db: Database.Database;
@@ -32,6 +37,11 @@ const TOOL_REGISTRY: Record<string, ToolHandler> = {
   compare_jurisdictions: compareJurisdictions,
   get_evidence_requirements: getEvidenceRequirements,
   map_controls: mapControls,
+  lookup_pesticide_active_substance: lookupPesticideActiveSubstance,
+  get_mrl: getMrl,
+  compare_mrls: compareMrls,
+  search_mrls: searchMrls,
+  list_commodities: listCommodities,
 };
 
 export function buildServer(opts: BuildServerOptions): ChemicalsRegulationServer {

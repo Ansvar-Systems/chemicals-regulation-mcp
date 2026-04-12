@@ -10,6 +10,11 @@ import { ingestEchaAnnexXiv } from '../../scripts/ingest-echa-annex-xiv.js';
 import type { EcfrDocument } from '../../scripts/ingest-ecfr.js';
 import { seedEvidenceRequirements } from '../../scripts/seed-evidence-requirements.js';
 import type { EvidenceRequirementSeed } from '../../scripts/seed-evidence-requirements.js';
+import { ingestEpaPpls } from '../../scripts/ingest-epa-ppls.js';
+import { ingestCodexMrls } from '../../scripts/ingest-codex-mrls.js';
+import { ingest40Cfr180 } from '../../scripts/ingest-40cfr180.js';
+import { seedCommodities } from '../../scripts/seed-commodities.js';
+import type { CommodityEntry } from '../../scripts/seed-commodities.js';
 
 const __dirname = here(import.meta.url);
 const ROOT = join(__dirname, '../..');
@@ -75,6 +80,31 @@ export function createTestDb(): Database.Database {
   const evidencePath = join(ROOT, 'data/evidence-requirements-seed.json');
   const evidenceEntries = JSON.parse(readFileSync(evidencePath, 'utf-8')) as EvidenceRequirementSeed[];
   seedEvidenceRequirements(db, evidenceEntries);
+
+  // Ingest 40 CFR 180 MRLs
+  const cfr180Fixture: EcfrDocument = JSON.parse(
+    readFileSync(join(ROOT, 'tests/fixtures/ecfr-40cfr180-abbrev.json'), 'utf-8'),
+  );
+  ingest40Cfr180(db, {
+    ecfrDocument: cfr180Fixture,
+    source_url: 'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-180',
+    source_version: '2026-04-11',
+  });
+
+  // Ingest Codex MRLs
+  const codexXml = readFileSync(join(ROOT, 'tests/fixtures/codex-mrl-abbrev.xml'), 'utf-8');
+  ingestCodexMrls(db, {
+    xml: codexXml,
+    source_url: 'https://www.fao.org/fao-who-codexalimentarius/codex-texts/dbs/pestres/en/',
+  });
+
+  // Ingest EPA PPLS
+  const ppls = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/epa-ppls-abbrev.json'), 'utf-8'));
+  ingestEpaPpls(db, { actives: ppls.actives, source_url: ppls.source_url });
+
+  // Seed commodities
+  const commodities = JSON.parse(readFileSync(join(ROOT, 'data/commodities-seed.json'), 'utf-8')) as Record<string, CommodityEntry[]>;
+  seedCommodities(db, { commodities });
 
   return db;
 }
