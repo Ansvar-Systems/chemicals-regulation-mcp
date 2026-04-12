@@ -82,7 +82,6 @@ export function buildServer(opts: BuildServerOptions): ChemicalsRegulationServer
 if (import.meta.url === `file://${process.argv[1]}`) {
   (async () => {
     const { Server } = await import('@modelcontextprotocol/sdk/server/index.js');
-    const { StdioServerTransport } = await import('@modelcontextprotocol/sdk/server/stdio.js');
     const { ListToolsRequestSchema, CallToolRequestSchema } = await import('@modelcontextprotocol/sdk/types.js');
     const { openDatabase } = await import('./db.js');
 
@@ -115,7 +114,31 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       };
     });
 
-    const transport = new StdioServerTransport();
-    await server.connect(transport);
+    const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 0;
+    if (port > 0) {
+      // HTTP transport for Docker / remote deployment
+      const { StreamableHTTPServerTransport } = await import('@modelcontextprotocol/sdk/server/streamableHttp.js');
+      const { createServer } = await import('node:http');
+
+      const httpServer = createServer(async (req, res) => {
+        if (req.url === '/health') {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ status: 'ok' }));
+          return;
+        }
+        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+        await server.connect(transport);
+        await transport.handleRequest(req, res);
+      });
+
+      httpServer.listen(port, () => {
+        console.log(`chemicals-regulation-mcp listening on port ${port}`);
+      });
+    } else {
+      // Stdio transport for local / CLI usage
+      const { StdioServerTransport } = await import('@modelcontextprotocol/sdk/server/stdio.js');
+      const transport = new StdioServerTransport();
+      await server.connect(transport);
+    }
   })();
 }
