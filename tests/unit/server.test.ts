@@ -26,10 +26,10 @@ describe('buildServer', () => {
     source_version: '2026-04-11',
   });
 
-  it('registers all 15 tools (10 general + 5 pesticide)', () => {
+  it('registers all 19 tools (10 general + 5 pesticide + 4 meta)', () => {
     const server = buildServer({ db });
     const names = server.listToolNames();
-    expect(names).toHaveLength(15);
+    expect(names).toHaveLength(19);
     // General
     expect(names).toContain('list_regulations');
     expect(names).toContain('check_applicability');
@@ -47,6 +47,11 @@ describe('buildServer', () => {
     expect(names).toContain('compare_mrls');
     expect(names).toContain('search_mrls');
     expect(names).toContain('list_commodities');
+    // Meta
+    expect(names).toContain('list_sources');
+    expect(names).toContain('check_data_freshness');
+    expect(names).toContain('about');
+    expect(names).toContain('get_regulation_guide');
   });
 
   it('dispatches list_regulations', async () => {
