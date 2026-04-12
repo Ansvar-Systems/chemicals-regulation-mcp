@@ -3,10 +3,10 @@
   "source_url": "https://echa.europa.eu/candidate-list-table",
   "entries": [
     {
-      "cas": "1330-20-7",
-      "name": "Xylene (mixture of isomers)",
-      "entry_date": "2019-07-16",
-      "reason_for_inclusion": "Article 57(c) toxic for reproduction"
+      "cas": "1327-53-3",
+      "name": "Diarsenic trioxide",
+      "entry_date": "2010-06-18",
+      "reason_for_inclusion": "Article 57(a) carcinogenic"
     },
     {
       "cas": "80-05-7",
