@@ -1,0 +1,77 @@
+{
+  "regulation": "CODEX_MRL",
+  "short_name": "Codex Alimentarius MRL framework",
+  "delegated_acts": [
+    {
+      "name": "CCPR annual sessions",
+      "reference": "Codex Committee on Pesticide Residues",
+      "summary": "CCPR meets annually to adopt new CXLs (Codex Maximum Residue Limits) and revise existing ones based on JMPR evaluations. Adopted CXLs become the international reference standard."
+    },
+    {
+      "name": "JMPR toxicological and residue evaluations",
+      "reference": "Joint FAO/WHO Meeting on Pesticide Residues",
+      "summary": "JMPR evaluates toxicological data and residue trial data to propose MRL values. JMPR recommendations feed into CCPR deliberations. JMPR evaluations are published as FAO Plant Production and Protection Papers."
+    },
+    {
+      "name": "EMRLs (Extraneous Maximum Residue Limits)",
+      "reference": "Codex Alimentarius Commission",
+      "summary": "EMRLs cover persistent environmental contaminants in food (e.g., DDT residues in fish). These are distinct from CXLs, which cover residues from intentional pesticide use."
+    }
+  ],
+  "proportionality": [
+    {
+      "tier": "CXL (Codex Maximum Residue Limit)",
+      "threshold": "Commodity-specific, based on supervised field trial data",
+      "description": "CXLs are set using the STMR (Supervised Trials Median Residue) methodology. A CXL reflects the highest residue level likely to occur when the pesticide is used according to GAP (Good Agricultural Practice)."
+    },
+    {
+      "tier": "EMRL (Extraneous Maximum Residue Limit)",
+      "threshold": "Environmental contamination, not intentional use",
+      "description": "EMRLs apply to persistent chemicals no longer registered for use but still detectable in the environment (e.g., DDT, chlordane). EMRLs are typically higher than CXLs because contamination is unavoidable."
+    },
+    {
+      "tier": "No CXL established",
+      "threshold": "Substance-commodity combination not yet evaluated",
+      "description": "When no CXL exists, countries are free to set their own MRLs or apply a default limit. The EU applies a default of 0.01 mg/kg (LOD) when no Codex or EU MRL is set."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Commodity code mismatches with national systems",
+      "description": "Codex uses its own commodity classification (FAO/WHO codes: GC for cereal grains, VR for root vegetables, FP for pome fruits, etc.). These do not map 1:1 to EPA commodity codes or EU Annex I crop groups.",
+      "mitigation": "Use the Codex-to-national commodity crosswalk when comparing MRLs across jurisdictions. The compare_mrls tool handles this mapping."
+    },
+    {
+      "title": "Pending reevaluations and withdrawn CXLs",
+      "description": "CCPR periodically schedules reevaluations of existing CXLs. During reevaluation, the existing CXL remains in force but may be withdrawn or revised at the next CCPR session. Using a CXL that is under reevaluation creates regulatory risk.",
+      "mitigation": "Check the CCPR priority list and scheduled evaluations before relying on a CXL for trade decisions. The check_data_freshness tool flags substances under active reevaluation."
+    },
+    {
+      "title": "WTO SPS dispute implications",
+      "description": "Under the WTO SPS Agreement (Article 3), countries should base their measures on Codex standards. A national MRL stricter than the CXL may be challenged as a trade barrier unless supported by a risk assessment.",
+      "mitigation": "When a national MRL differs from the CXL, document the scientific justification. Use compare_mrls to identify discrepancies and flag them for regulatory affairs review."
+    }
+  ],
+  "cross_regulation": [
+    {
+      "regulation": "40_CFR_180",
+      "relationship": "national_counterpart",
+      "description": "US pesticide tolerances in 40 CFR 180 are the national equivalent. CXLs and EPA tolerances are set independently using different methodologies (STMR vs supervised trial data). Discrepancies are common."
+    },
+    {
+      "regulation": "REACH",
+      "relationship": "separate_framework",
+      "description": "REACH does not cover pesticide residues. EU pesticide MRLs are set under Reg (EC) 396/2005, which references Codex CXLs as the international baseline."
+    },
+    {
+      "regulation": "TSCA",
+      "relationship": "separate_framework",
+      "description": "TSCA excludes pesticides from its scope. Codex MRLs operate under FIFRA/FFDCA authority in the US (via EPA), not TSCA."
+    }
+  ],
+  "key_articles": [
+    { "article": "CXL", "purpose": "Codex Maximum Residue Limit — the core international MRL standard" },
+    { "article": "EMRL", "purpose": "Extraneous Maximum Residue Limit — for persistent environmental contaminants" },
+    { "article": "STMR", "purpose": "Supervised Trials Median Residue — the statistical basis for CXL derivation" }
+  ]
+}

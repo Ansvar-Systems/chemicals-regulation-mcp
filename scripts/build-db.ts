@@ -18,6 +18,7 @@ import { ingestEchaAnnexXiv } from './ingest-echa-annex-xiv.js';
 import type { AnnexXivEntry } from './ingest-echa-annex-xiv.js';
 import { ingestEpaPpls } from './ingest-epa-ppls.js';
 import type { PplsActive } from './ingest-epa-ppls.js';
+import { ingestCodexMrls } from './ingest-codex-mrls.js';
 import { REGULATIONS_MANIFEST } from './regulations-manifest.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -188,6 +189,17 @@ async function buildDatabase(): Promise<void> {
       const { entries } = JSON.parse(readFileSync(annexXviiPath, 'utf-8')) as { entries: AnnexXviiEntry[] };
       ingestEchaAnnexXvii(db, { entries, source_url: 'https://echa.europa.eu/substances-restricted-under-reach' });
       console.log('Ingested Annex XVII');
+    }
+
+    // Codex MRLs
+    const codexPath = join(ROOT, 'data', 'raw', 'codex-mrls.xml');
+    if (existsSync(codexPath)) {
+      const xml = readFileSync(codexPath, 'utf-8');
+      ingestCodexMrls(db, {
+        xml,
+        source_url: 'https://www.fao.org/fao-who-codexalimentarius/codex-texts/dbs/pestres/en/',
+      });
+      console.log('Ingested Codex MRLs');
     }
 
     // EPA PPLS active substance registrations
